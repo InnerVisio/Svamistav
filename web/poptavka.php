@@ -82,7 +82,7 @@ $body = "Nová poptávka z webu svamistav.cz\n\n"
     . 'Odesláno: ' . date('j. n. Y H:i') . "\n";
 
 $headers = [
-    'From: SváMi Stav – web <' . $FROM_EMAIL . '>',
+    'From: =?UTF-8?B?' . base64_encode('SváMi Stav – web') . '?= <' . $FROM_EMAIL . '>',
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',

@@ -9,7 +9,7 @@ var SVAMI_CONFIG = {
   // Adresa, kam se odesílá poptávkový formulář (POST, FormData).
   // Prázdné = formulář nabídne odeslání přes e-mailový klient návštěvníka.
   // Příklady: "https://formspree.io/f/abcdwxyz" nebo "/poptavka.php"
-  FORM_ENDPOINT: "",
+  FORM_ENDPOINT: "/poptavka.php",
 
   // Kam formulář posílá poptávky, když není nastaven FORM_ENDPOINT.
   FALLBACK_EMAIL: "info@svamistav.cz",

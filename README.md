@@ -17,7 +17,7 @@ web/                      ← TOTO se nahrává na hosting
   assets/js/main.js       skripty + NASTAVENÍ formuláře a měření
   assets/img/             fotky ve WebP (480–1920 px), logo, OG obrázek
   assets/fonts/           písmo Geist hostované lokálně (žádné volání Google Fonts)
-  poptavka.php            volitelný PHP endpoint pro formulář
+  poptavka.php            PHP skript, který odesílá poptávky e-mailem
   .htaccess               404, HTTPS, přesměrování starých adres, cache (Apache)
   sitemap.xml, robots.txt, favicon.*
 DESIGN.md                 pravidla vzhledu, animací a obsahu
@@ -45,6 +45,10 @@ python3 -m http.server 8080
 ```
 
 ## Nahrání na hosting
+
+**Převod ze stávajícího WordPressu na Active24 krok za krokem: [MIGRACE.md](MIGRACE.md)** (záloha, náhrada pluginů, přepnutí, kontrola, návrat zpět).
+
+Stručně:
 
 1. Přes FTP / správce souborů nahrajte **celý obsah složky `web/`** do kořene webu (obvykle `www/` nebo `public_html/`), včetně skrytého souboru `.htaccess`.
 2. Starý WordPress předem zazálohujte a odstraňte (nebo přesuňte do podsložky), aby se nepletl s novými soubory.
@@ -93,12 +97,12 @@ node generator/build.mjs
 Formulář má validaci v prohlížeči, honeypot proti spamu a česká chybová hlášení. Kam se odešle, určuje jedna konstanta v `web/assets/js/main.js`:
 
 ```js
-FORM_ENDPOINT: "",
+FORM_ENDPOINT: "/poptavka.php",
 ```
 
-- **Prázdné (výchozí stav):** po odeslání se návštěvníkovi otevře e-mailový program s předvyplněnou poptávkou na info@svamistav.cz a zobrazí se i odkaz a telefon. Žádná poptávka nezapadne, ale návštěvník musí e-mail ještě sám odeslat – doporučujeme co nejdřív nastavit jednu z variant níže.
+- **`/poptavka.php` (nastaveno):** poptávku odešle e-mailem PHP skript na hostingu. V souboru `web/poptavka.php` zkontrolujte `$TO_EMAIL` a `$FROM_EMAIL` (odesílatel musí být na doméně svamistav.cz). Skript jsem otestoval lokálně včetně sestavení e-mailu, samotné doručení funkcí `mail()` záleží na hostingu – po nasazení pošlete zkušební poptávku (postup v MIGRACE.md). Pokud nedorazí, použijte Formspree.
+- **Prázdné:** po odeslání se návštěvníkovi otevře e-mailový program s předvyplněnou poptávkou na info@svamistav.cz a zobrazí se i odkaz a telefon. Návštěvník musí e-mail ještě sám odeslat, proto je to jen nouzová varianta.
 - **Formspree (nejjednodušší, bez programování):** založte formulář na formspree.io, jako cílový e-mail zadejte info@svamistav.cz a adresu formuláře vložte: `FORM_ENDPOINT: "https://formspree.io/f/VASE_ID"`. Doplňte Formspree do zásad ochrany osobních údajů (předání do USA).
-- **PHP na hostingu:** `FORM_ENDPOINT: "/poptavka.php"`. V souboru `web/poptavka.php` zkontrolujte `$TO_EMAIL` a `$FROM_EMAIL` (odesílatel musí být na doméně svamistav.cz). Validaci jsem otestoval, samotné odeslání e-mailu funkcí `mail()` záleží na hostingu – po nasazení pošlete zkušební poptávku. Pokud nedorazí, použijte Formspree.
 
 Po úspěšném odeslání přes endpoint se návštěvník přesměruje na `/dekujeme/` (vhodné pro měření konverzí). Pokud odeslání selže, formulář nabídne odeslání e-mailem nebo telefon.
 
@@ -152,6 +156,6 @@ Nic z toho jsem si nevymýšlel – údaje buď chybí, nebo nejsou na starém w
 
 **Technika a právo**
 - [ ] Zásady ochrany osobních údajů a Cookies – nechat zkontrolovat právníkem a doplnit pole `[DOPLNIT: …]`.
-- [ ] Nastavit `FORM_ENDPOINT` (Formspree nebo PHP) a poslat zkušební poptávku.
+- [ ] Po nasazení poslat zkušební poptávku přes `poptavka.php` (zkontrolovat i spam).
 - [ ] Doplnit `GA4_ID` / `META_PIXEL_ID`, pokud chcete měřit (a aktualizovat stránku Cookies).
 - [ ] Po nasazení odeslat sitemapu do Google Search Console.
