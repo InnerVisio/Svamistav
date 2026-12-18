@@ -386,7 +386,7 @@ a.media:hover img { transform: scale(1.04); }
 .timeline li { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 1.5rem; padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
 .timeline li:last-child { padding-bottom: 0; }
 .timeline__num { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: var(--c-surface); border: 1px solid var(--c-line-strong); font-size: 1.35rem; font-weight: 600; letter-spacing: -0.03em; transition: background 0.5s var(--ease), color 0.5s, box-shadow 0.5s, border-color 0.5s; }
-.timeline li.is-in .timeline__num { background: var(--g-card); border-color: rgba(226, 184, 92, 0.5); color: var(--c-gold-2); box-shadow: 0 0 40px -4px rgba(226, 184, 92, 0.55); }
+.timeline li.is-in .timeline__num { background: var(--g-card), linear-gradient(var(--c-surface), var(--c-surface)); border-color: rgba(226, 184, 92, 0.5); color: var(--c-gold-2); box-shadow: 0 0 40px -4px rgba(226, 184, 92, 0.55); }
 .timeline h3 { margin: 0.6rem 0 0.4rem; font-size: clamp(1.4rem, 1.15rem + 0.9vw, 2rem); }
 .timeline p { margin: 0; color: var(--c-muted); max-width: 44ch; }
 @media (min-width: 900px) {
