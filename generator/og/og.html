@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Šablona náhledového obrázku pro sociální sítě (1200×630).
+     Vykreslení: otevřete přes lokální server a udělejte screenshot 1200×630,
+     viz README → „Náhledový obrázek pro sdílení“. -->
+<html lang="cs"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;padding:0!important}
+  .og{position:relative;width:1200px;height:630px;background:#0c0c0d;display:grid;grid-template-columns:640px 560px}
+  .og__text{padding:64px 0 56px 72px;display:flex;flex-direction:column;justify-content:space-between}
+  .og__brand{display:flex;align-items:center;gap:16px;font-family:var(--f-display);font-weight:700;font-size:34px;color:#fff;letter-spacing:-.02em}
+  .og__brand svg{width:52px;height:52px}
+  .og h1{font-size:76px;line-height:.98;margin:0;letter-spacing:-.045em}
+  .og__meta{display:flex;gap:28px;font-weight:700;font-size:24px;color:var(--c-muted)}
+  .og__meta b{color:var(--c-gold)}
+  .og__img{position:relative;overflow:hidden}
+  .og__img img{width:100%;height:100%;object-fit:cover}
+  .og__img::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0c0d 0,rgba(12,12,13,0) 30%);z-index:1}
+  .og::after{content:"";position:absolute;right:28px;top:28px;width:70px;height:70px;border-top:3px solid var(--c-gold);border-right:3px solid var(--c-gold);z-index:2}
+</style></head><body>
+<div class="og grid-bg">
+  <div class="og__text">
+    <div class="og__brand"><svg viewBox="0 0 512 512"><defs><linearGradient id="g" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(493.018,477.241,-476.486,492.239,9,26.309)"><stop offset="0" stop-color="#ece5ba"/><stop offset="1" stop-color="#deb33c"/></linearGradient></defs><path fill="url(#g)" d="m9 113l388.3-104 104.7 390.5-132.4 35.5-21.8-81 51.5-13.8-61.3-228.5-226.2 60.6 61.2 228.5 60.1-16.1 21.7 81-141.1 37.8z"/></svg>SváMi Stav</div>
+    <h1>Rekonstrukce a&nbsp;stavby <span class="accent">bez starostí</span></h1>
+    <div class="og__meta"><span>Ostrava a MSK</span><span><b>50+</b> zakázek</span><span>774 242 502</span></div>
+  </div>
+  <div class="og__img"><img src="/assets/img/havirov-po-kuchyne-960.webp" alt=""></div>
+</div>
+</body></html>

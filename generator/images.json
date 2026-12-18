@@ -1,0 +1,159 @@
+{
+  "havirov-po-kuchyne": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "alt": "Byt 3+kk v Havířově po rekonstrukci – bílá kuchyňská linka a lesklá velkoformátová dlažba"
+  },
+  "havirov-pred": {
+    "width": 2560,
+    "height": 1920,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "alt": "Byt 3+kk v Havířově během rekonstrukce – nové příčky a konstrukce sádrokartonových podhledů"
+  },
+  "havirov-pred-2": {
+    "width": 2560,
+    "height": 1920,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "alt": "Byt v Havířově před rekonstrukcí – vybourané bytové jádro"
+  },
+  "havirov-pokoj": {
+    "width": 2560,
+    "height": 1920,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "alt": "Světlý pokoj po rekonstrukci s bodovými světly a světlou podlahou"
+  },
+  "havirov-koupelna": {
+    "width": 2560,
+    "height": 1920,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "alt": "Koupelna po rekonstrukci se sprchovým koutem a obklady v dekoru dřeva"
+  },
+  "orlova-kuchyne": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "alt": "Kuchyň v bytě 1+kk v Orlové po rekonstrukci – dřevodekor, bílá dvířka a LED podsvícení"
+  },
+  "sluzba-stavby": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "alt": "Výstavba objektu s jeřábem"
+  },
+  "sluzba-cenovy-odhad": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "alt": "Moderní rodinný dům s cenovkou"
+  },
+  "sluzba-graficke-navrhy": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "alt": "Vizualizace moderního přízemního rodinného domu"
+  },
+  "sluzba-stehovani": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "alt": "Krabice připravené ke stěhování – Stěhujeme SváMi"
+  },
+  "sluzba-odkup": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "alt": "Model domu na kupní smlouvě"
+  },
+  "rs-horni-bludovice": {
+    "width": 1024,
+    "height": 576,
+    "widths": [
+      480,
+      960
+    ],
+    "alt": "Rodinný dům 320 m², Horní Bludovice"
+  },
+  "rs-lysuvky": {
+    "width": 1024,
+    "height": 576,
+    "widths": [
+      480,
+      960
+    ],
+    "alt": "Stavební pozemek 2 803 m², Frýdek-Místek – Lysůvky"
+  },
+  "rs-zbyslavice": {
+    "width": 1024,
+    "height": 578,
+    "widths": [
+      480,
+      960
+    ],
+    "alt": "Rodinný dům 180 m², Zbyslavice"
+  },
+  "rs-orlova": {
+    "width": 1024,
+    "height": 576,
+    "widths": [
+      480,
+      960
+    ],
+    "alt": "Rodinný dům 140 m², Orlová"
+  }
+}
