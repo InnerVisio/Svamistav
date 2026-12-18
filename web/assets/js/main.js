@@ -66,20 +66,120 @@ var SVAMI_CONFIG = {
     });
   }
 
+  /* ---------- Scroll: lišta, ukazatel postupu, časová osa, rozsvěcovaný text ---------- */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var header = document.querySelector(".site-header");
+  var progress = document.querySelector(".progress");
+  var timeline = document.querySelector("[data-timeline]");
+  var steps = timeline ? timeline.querySelectorAll("li") : [];
+  var statement = document.querySelector("[data-statement]");
+  var words = statement ? statement.querySelectorAll(".s") : [];
+  var ticking = false;
+
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+
   function onScroll() {
+    ticking = false;
+    var y = window.scrollY;
+    var vh = window.innerHeight;
+    if (header) header.classList.toggle("is-scrolled", y > 20);
+    if (progress) {
+      var max = document.documentElement.scrollHeight - vh;
+      progress.style.transform = "scaleX(" + (max > 0 ? clamp(y / max) : 0) + ")";
+    }
     if (mobileBar) {
       // Lišta se schová u formuláře, aby nepřekrývala tlačítko Odeslat.
       var nearForm = false;
       var form = document.querySelector(".form-card");
       if (form) {
         var r = form.getBoundingClientRect();
-        nearForm = r.top < window.innerHeight && r.bottom > 0;
+        nearForm = r.top < vh && r.bottom > 0;
       }
       mobileBar.classList.toggle("is-hidden", nearForm);
     }
+    if (timeline) {
+      var t = timeline.getBoundingClientRect();
+      var p = reduce ? 1 : clamp((vh * 0.6 - t.top) / t.height);
+      timeline.style.setProperty("--p", p.toFixed(3));
+      steps.forEach(function (li) {
+        li.classList.toggle("is-in", reduce || li.getBoundingClientRect().top < vh * 0.6);
+      });
+    }
+    if (words.length) {
+      var sr = statement.getBoundingClientRect();
+      var sp = reduce ? 1 : clamp((vh * 0.85 - sr.top) / (sr.height + vh * 0.35));
+      var lit = Math.round(sp * words.length);
+      words.forEach(function (w, i) { w.classList.toggle("is-lit", i < lit); });
+    }
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  window.addEventListener("resize", onScroll);
   onScroll();
+
+  /* ---------- Nástup obsahu při scrollu ---------- */
+  var reveals = document.querySelectorAll("[data-reveal]");
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* ---------- Počítadla ---------- */
+  var counters = document.querySelectorAll("[data-count]");
+  if (counters.length && !reduce && "IntersectionObserver" in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target, target = parseInt(el.getAttribute("data-count"), 10), start = null;
+        cio.unobserve(el);
+        function step(ts) {
+          if (!start) start = ts;
+          var k = Math.min((ts - start) / 1600, 1);
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
+          if (k < 1) requestAnimationFrame(step);
+        }
+        el.textContent = "0";
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+
+  /* ---------- Rotující slova ---------- */
+  document.querySelectorAll("[data-rotator]").forEach(function (box) {
+    var items = box.querySelectorAll(".rotator__list li");
+    if (reduce || items.length < 2) { box.classList.add("rotator--static"); items.forEach(function (li) { li.classList.remove("is-active"); }); return; }
+    var i = 0, timer = null;
+    function tick() {
+      items[i].classList.remove("is-active");
+      i = (i + 1) % items.length;
+      items[i].classList.add("is-active");
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { if (!timer) timer = setInterval(tick, 2000); }
+        else { clearInterval(timer); timer = null; }
+      }).observe(box);
+    } else { timer = setInterval(tick, 2000); }
+  });
+
+  /* ---------- Světlo pod kurzorem na kartách ---------- */
+  if (!reduce && window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".card").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+  }
 
   /* ---------- Posuvník před/po ---------- */
   document.querySelectorAll(".ba").forEach(function (ba) {

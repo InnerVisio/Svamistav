@@ -5,21 +5,27 @@
 <html lang="cs"><head><meta charset="utf-8">
 <link rel="stylesheet" href="/assets/css/style.css">
 <style>
-  html,body{margin:0;width:1200px;height:630px;overflow:hidden;padding:0!important}
-  .og{width:1200px;height:630px;background:#0e0e0f;display:grid;grid-template-columns:620px 580px}
-  .og__text{padding:60px 0 56px 72px;display:flex;flex-direction:column;justify-content:space-between}
-  .og__text img{width:300px;height:auto}
-  .og h1{font-size:72px;line-height:1.02;margin:0}
-  .og__meta{display:flex;gap:32px;font-weight:650;font-size:24px;color:var(--c-muted)}
-  .og__meta b{color:var(--c-text)}
-  .og__img img{width:100%;height:100%;object-fit:cover}
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;padding:0!important;background:#0b0a08}
+  .og{position:relative;width:1200px;height:630px;padding:28px;box-sizing:border-box}
+  .og__frame{position:relative;height:100%;border-radius:32px;overflow:hidden;border:1px solid rgba(255,240,215,.12)}
+  .og__frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .og__frame::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,10,8,.95) 0%,rgba(11,10,8,.75) 45%,rgba(11,10,8,.1) 85%)}
+  .og__glow{position:absolute;z-index:1;left:-200px;top:-260px;width:700px;height:700px;border-radius:50%;background:radial-gradient(closest-side,rgba(196,128,42,.45),rgba(196,128,42,0) 70%)}
+  .og__text{position:absolute;z-index:2;inset:0;padding:52px 56px;display:flex;flex-direction:column;justify-content:space-between}
+  .og__text>img{width:260px;height:auto}
+  .og h1{font-size:76px;line-height:.98;margin:0;max-width:11ch}
+  .og__tiles{display:flex;gap:12px}
+  .og__tiles div{padding:14px 18px;border-radius:16px;border:1px solid rgba(255,240,215,.14);background:rgba(23,20,15,.6);font-size:18px;color:#bdb4a6}
+  .og__tiles b{display:block;font-size:34px;color:#f7f2ea;letter-spacing:-.04em;line-height:1.1}
+  .og__tiles div:first-child{background:linear-gradient(160deg,rgba(226,184,92,.4),rgba(196,128,42,.12) 50%,rgba(23,20,15,.5));border-color:rgba(226,184,92,.4)}
 </style></head><body>
-<div class="og">
+<div class="og"><div class="og__frame">
+  <img src="/assets/img/havirov-po-kuchyne-1440.webp" alt="">
+  <span class="og__glow"></span>
   <div class="og__text">
     <img src="/assets/img/logo.svg" alt="">
-    <h1>Rekonstrukce a&nbsp;stavby v&nbsp;Ostravě a&nbsp;okolí</h1>
-    <div class="og__meta"><span><b>50+</b> zakázek</span><span>774 242 502</span></div>
+    <h1 class="grad">Rekonstrukce a&nbsp;stavby v&nbsp;Ostravě a&nbsp;okolí</h1>
+    <div class="og__tiles"><div><b>50+</b>hotových zakázek</div><div><b>774 242 502</b>nezávazná poptávka</div></div>
   </div>
-  <div class="og__img"><img src="/assets/img/havirov-po-kuchyne-960.webp" alt=""></div>
-</div>
+</div></div>
 </body></html>

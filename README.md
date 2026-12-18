@@ -16,11 +16,11 @@ web/                      ← TOTO se nahrává na hosting
   assets/css/style.css    styly (generuje se z base.css + fonts.css)
   assets/js/main.js       skripty + NASTAVENÍ formuláře a měření
   assets/img/             fotky ve WebP (480–1920 px), logo, OG obrázek
-  assets/fonts/           písmo Archivo hostované lokálně (žádné volání Google Fonts)
+  assets/fonts/           písmo Geist hostované lokálně (žádné volání Google Fonts)
   poptavka.php            volitelný PHP endpoint pro formulář
   .htaccess               404, HTTPS, přesměrování starých adres, cache (Apache)
   sitemap.xml, robots.txt, favicon.*
-ANTI-SLOP.md              pravidla vzhledu a textů (žádné kurzivy, karty, animace, fotobanka)
+DESIGN.md                 pravidla vzhledu, animací a obsahu
 generator/                ← zdroj, na hosting NEPATŘÍ
   content.mjs             kontakty, texty služeb, realizace, FAQ
   legal.mjs               texty zásad ochrany údajů a cookies
@@ -32,7 +32,7 @@ generator/                ← zdroj, na hosting NEPATŘÍ
 
 ## Vzhled
 
-Pravidla jsou v **ANTI-SLOP.md**. Krátce: jedno písmo (Archivo), žádné kurzivy ani zvýrazněná slova v nadpisech, zlatá jen pro tlačítka a odkazy, žádné karty, žádné animace při scrollu, jen vlastní fotky. Tmavý vzhled zůstal, protože ho požadovalo zadání. „Jemné animace při scrollu“ ze zadání jsou vědomě vynechané.
+Pravidla jsou v **DESIGN.md**: teplá tmavá se zlatou, písmo Geist, zaoblené karty, ambientní záře a animace (nástup nadpisu po slovech, počítadla, běžící pás, rotující slova, vyplňující se časová osa, světlo pod kurzorem na kartách). Bez kurzív. Všechny animace se vypínají při `prefers-reduced-motion`. Barvy a zaoblení se mění v `:root` v `web/assets/css/base.css`, animace v `web/assets/js/main.js`.
 
 ## Spuštění lokálně
 
@@ -148,7 +148,7 @@ Nic z toho jsem si nevymýšlel – údaje buď chybí, nebo nejsou na starém w
 - [ ] Další realizace z více než 50 hotových zakázek.
 
 **Fotky služeb**
-- [ ] Ilustrační/fotobankové fotky ze starého webu jsou vyřazené (viz ANTI-SLOP.md). Stavby, Cenový odhad, Stěhování, Přímý odkup a Grafické návrhy jsou zatím bez fotky. Doplnit vlastní fotky a skutečné vizualizace vašeho týmu: originál do `generator/foto/`, záznam do `generator/images.py`, název do `image` v `content.mjs`.
+- [ ] Ilustrační/fotobankové fotky ze starého webu jsou vyřazené (viz DESIGN.md). Stavby, Cenový odhad, Stěhování, Přímý odkup a Grafické návrhy mají zatím místo fotky velkou ikonu. Doplnit vlastní fotky a skutečné vizualizace vašeho týmu: originál do `generator/foto/`, záznam do `generator/images.py`, název do `image` v `content.mjs`.
 
 **Technika a právo**
 - [ ] Zásady ochrany osobních údajů a Cookies – nechat zkontrolovat právníkem a doplnit pole `[DOPLNIT: …]`.

@@ -88,7 +88,7 @@ export function legalCookies(site) {
 
 <p>Cookies jsou malé textové soubory, které web ukládá do vašeho prohlížeče. Podobně funguje i místní úložiště prohlížeče (localStorage). Na tomto webu je používáme jen v nezbytném rozsahu – vše ostatní až s vaším souhlasem.</p>
 
-<p><button class="btn btn--gold btn--sm" type="button" data-open-cookies>Změnit nastavení cookies</button></p>
+<p><button class="btn btn--gold btn--sm btn--plain" type="button" data-open-cookies>Změnit nastavení cookies</button></p>
 
 <h2>Jaké kategorie používáme</h2>
 <table>

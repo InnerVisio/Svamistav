@@ -18,15 +18,17 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=mxsw4me3">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=mxsxhtj2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","@id":"https://svamistav.cz/#firma","name":"SváMi Stav","url":"https://svamistav.cz/","telephone":"+420774242502","email":"info@svamistav.cz","logo":"https://svamistav.cz/assets/img/logo.svg","image":"https://svamistav.cz/assets/img/havirov-po-kuchyne-1920.webp","description":"Stavební partner z Ostravy: rekonstrukce, stavby, cenové odhady, stěhování, přímý odkup nemovitostí a grafické návrhy.","areaServed":[{"@type":"City","name":"Ostrava"},{"@type":"AdministrativeArea","name":"Moravskoslezský kraj"}],"parentOrganization":{"@type":"RealEstateAgent","name":"Reality SváMi s.r.o.","url":"https://www.realitysvami.cz/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Úvod","item":"https://svamistav.cz/"},{"@type":"ListItem","position":2,"name":"Zásady ochrany osobních údajů","item":"https://svamistav.cz/zasady-ochrany-osobnich-udaju/"}]}</script>
 </head>
 <body>
 
 <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="logo" href="/" aria-label="SváMi Stav, úvodní stránka">
@@ -34,26 +36,39 @@
     </a>
     <nav class="nav" aria-label="Hlavní navigace"><ul><li><a href="/sluzby/">Služby</a></li><li><a href="/realizace/">Realizace</a></li><li><a href="/o-nas/">O nás</a></li><li><a href="/kontakt/">Kontakt</a></li></ul></nav>
     <div class="header-cta">
-      <a class="phone-link" href="tel:+420774242502">774 242 502</a>
-      <a class="btn btn--gold btn--sm" href="/kontakt/#poptavka">Nezávazná poptávka</a>
+      <a class="header-phone" href="tel:+420774242502">774 242 502</a>
+      <a class="btn btn--gold btn--sm" href="/kontakt/#poptavka"><span>Nezávazná poptávka</span><span class="btn__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
     </div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Otevřít menu"><span></span></button>
   </div>
 </header>
 <div class="mobile-nav" id="mobile-nav">
-  <nav aria-label="Mobilní navigace"><ul><li><a class="mobile-nav__link" href="/sluzby/">Služby</a><ul class="mobile-nav__sub"><li><a href="/sluzby/rekonstrukce/">Rekonstrukce</a></li><li><a href="/sluzby/stavby/">Stavby</a></li><li><a href="/sluzby/cenovy-odhad/">Cenový odhad</a></li><li><a href="/sluzby/stehovani/">Stěhování</a></li><li><a href="/sluzby/primy-odkup-nemovitosti/">Přímý odkup nemovitostí</a></li><li><a href="/sluzby/graficke-navrhy/">Grafické návrhy</a></li></ul></li><li><a class="mobile-nav__link" href="/realizace/">Realizace</a></li><li><a class="mobile-nav__link" href="/o-nas/">O nás</a></li><li><a class="mobile-nav__link" href="/kontakt/">Kontakt</a></li></ul></nav>
+  <nav aria-label="Mobilní navigace"><ul><li><a class="mobile-nav__link" href="/sluzby/">Služby <span class="arrow" aria-hidden="true">→</span></a><ul class="mobile-nav__sub"><li><a href="/sluzby/rekonstrukce/">Rekonstrukce</a></li><li><a href="/sluzby/stavby/">Stavby</a></li><li><a href="/sluzby/cenovy-odhad/">Cenový odhad</a></li><li><a href="/sluzby/stehovani/">Stěhování</a></li><li><a href="/sluzby/primy-odkup-nemovitosti/">Přímý odkup nemovitostí</a></li><li><a href="/sluzby/graficke-navrhy/">Grafické návrhy</a></li></ul></li><li><a class="mobile-nav__link" href="/realizace/">Realizace <span class="arrow" aria-hidden="true">→</span></a></li><li><a class="mobile-nav__link" href="/o-nas/">O nás <span class="arrow" aria-hidden="true">→</span></a></li><li><a class="mobile-nav__link" href="/kontakt/">Kontakt <span class="arrow" aria-hidden="true">→</span></a></li></ul></nav>
   <div class="mobile-nav__contact">
-    <a class="btn btn--gold btn--block" href="/kontakt/#poptavka">Nezávazná poptávka</a>
-    <a class="btn btn--block" href="tel:+420774242502"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> 774 242 502</a>
-    <a class="btn btn--block" href="mailto:info@svamistav.cz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg> info@svamistav.cz</a>
+    <a class="btn btn--gold btn--block" href="/kontakt/#poptavka"><span>Nezávazná poptávka</span><span class="btn__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="btn btn--plain btn--block" href="tel:+420774242502"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>774 242 502</span></a>
+    <a class="btn btn--plain btn--block" href="mailto:info@svamistav.cz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span>info@svamistav.cz</span></a>
   </div>
 </div>
 <main id="obsah">
 
+
 <section class="page-hero">
-  <div class="wrap"><nav class="breadcrumbs" aria-label="Drobečková navigace"><ol><li><a href="/">Úvod</a></li><li aria-current="page">Zásady ochrany osobních údajů</li></ol></nav><h1>Zásady ochrany osobních údajů</h1></div>
+  <div class="wrap">
+    <div class="page-hero__frame">
+      <span class="orb" aria-hidden="true"></span>
+      <div>
+        <nav class="breadcrumbs" aria-label="Drobečková navigace"><ol><li><a href="/">Úvod</a></li><li aria-current="page">Zásady ochrany osobních údajů</li></ol></nav>
+        
+        <h1 class="grad words"><span class="w" style="--i:0">Zásady</span> <span class="w" style="--i:1">ochrany</span> <span class="w" style="--i:2">osobních</span> <span class="w" style="--i:3">údajů</span></h1>
+        
+        
+      </div>
+      
+    </div>
+  </div>
 </section>
-<section class="section section--first"><div class="wrap"><div class="prose">
+<section class="section section--tight"><div class="wrap"><div class="prose">
 <p class="legal-note"><strong>Návrh textu.</strong> Tyto zásady jsou pracovní návrh a před spuštěním webu je musí zkontrolovat a doplnit právník. Údaje v hranatých závorkách je nutné doplnit.</p>
 
 <p>Ochrana vašich osobních údajů je pro nás důležitá. V těchto zásadách vysvětlujeme, jaké údaje zpracováváme, proč, jak dlouho a jaká máte práva. Řídíme se nařízením Evropského parlamentu a Rady (EU) 2016/679 (GDPR) a zákonem č. 110/2019 Sb., o zpracování osobních údajů.</p>
@@ -119,11 +134,19 @@
 </main>
 
 <footer class="site-footer">
+  <span class="orb" aria-hidden="true"></span>
   <div class="wrap">
+    <div class="footer-cta">
+      <p class="grad">Plánujete rekonstrukci nebo stavbu?</p>
+      <div class="btn-row">
+        <a class="btn btn--gold" href="/kontakt/#poptavka"><span>Nezávazná poptávka</span><span class="btn__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="btn btn--plain" href="tel:+420774242502"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>774 242 502</span></a>
+      </div>
+    </div>
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="logo" href="/" aria-label="SváMi Stav, úvodní stránka"><img src="/assets/img/logo.svg" width="210" height="34" alt="SváMi Stav" loading="lazy"></a>
-        <p>Stavební partner z Ostravy. Rekonstrukce, stavby a služby kolem nemovitostí v Moravskoslezském kraji. Ve spojení s realitní kanceláří Reality SváMi.</p>
+        <p>Stavební partner z Ostravy. Rekonstrukce, stavby a služby kolem nemovitostí v Moravskoslezském kraji, ve spojení s realitní kanceláří Reality SváMi.</p>
       </div>
       <div>
         <p class="footer-title">Služby</p>
@@ -159,8 +182,8 @@
   </div>
 </footer>
 <nav class="mobile-bar" aria-label="Rychlý kontakt">
-  <a class="btn" href="tel:+420774242502"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Zavolat</a>
-  <a class="btn btn--gold" href="/kontakt/#poptavka">Poptávka</a>
+  <a class="btn btn--plain" href="tel:+420774242502"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Zavolat</a>
+  <a class="btn btn--gold btn--plain" href="/kontakt/#poptavka">Poptávka</a>
 </nav>
 
 <div class="cookie" id="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden>
@@ -183,6 +206,6 @@
   <div class="lightbox__inner"><img alt=""></div>
   <button class="lightbox__close" type="button" aria-label="Zavřít">×</button>
 </dialog>
-<script src="/assets/js/main.js?v=mxsw4me3" defer></script>
+<script src="/assets/js/main.js?v=mxsxhtj2" defer></script>
 </body>
 </html>
