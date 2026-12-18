@@ -68,7 +68,7 @@ export function legalPrivacy(site) {
   <li>na omezení zpracování,</li>
   <li>na přenositelnost údajů,</li>
   <li>vznést námitku proti zpracování na základě oprávněného zájmu,</li>
-  <li>kdykoli odvolat udělený souhlas – například v <button type="button" class="text-link" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" data-open-cookies>nastavení cookies</button>, aniž by tím byla dotčena zákonnost předchozího zpracování,</li>
+  <li>kdykoli odvolat udělený souhlas – například v <button type="button" class="linkish" data-open-cookies>nastavení cookies</button>, aniž by tím byla dotčena zákonnost předchozího zpracování,</li>
   <li>podat stížnost u dozorového úřadu – Úřadu pro ochranu osobních údajů, Pplk. Sochora 27, 170 00 Praha 7, <a href="https://uoou.gov.cz/" rel="noopener" target="_blank">www.uoou.gov.cz</a>.</li>
 </ul>
 <p>Svá práva můžete uplatnit e-mailem na <a href="mailto:${site.email}">${site.email}</a>. Odpovíme vám bez zbytečného odkladu, nejpozději do jednoho měsíce.</p>
@@ -114,7 +114,7 @@ export function legalCookies(site) {
 <p>Analytické a marketingové nástroje jsou na webu připraveny, ale v tuto chvíli nejsou aktivní. ${todo("aktualizovat po jejich zapnutí")}</p>
 
 <h2>Jak souhlas změnit nebo odvolat</h2>
-<p>Souhlas můžete kdykoli změnit tlačítkem <button type="button" class="text-link" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" data-open-cookies>Nastavení cookies</button> v patičce webu. Cookies můžete také smazat nebo zablokovat v nastavení svého prohlížeče.</p>
+<p>Souhlas můžete kdykoli změnit tlačítkem <button type="button" class="linkish" data-open-cookies>Nastavení cookies</button> v patičce webu. Cookies můžete také smazat nebo zablokovat v nastavení svého prohlížeče.</p>
 <p>Více o zpracování osobních údajů najdete v <a href="/zasady-ochrany-osobnich-udaju/">zásadách ochrany osobních údajů</a>.</p>
 `;
 }

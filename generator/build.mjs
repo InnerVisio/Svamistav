@@ -86,18 +86,18 @@ function header(active) {
       n.key === "sluzby"
         ? `<ul class="mobile-nav__sub">${services.map((s) => `<li><a href="/sluzby/${s.slug}/">${s.name}</a></li>`).join("")}</ul>`
         : "";
-    return `<li><a class="mobile-nav__link" href="${n.href}"${active === n.key ? ' aria-current="page"' : ""}>${n.label} ${arrow}</a>${sub}</li>`;
+    return `<li><a class="mobile-nav__link" href="${n.href}"${active === n.key ? ' aria-current="page"' : ""}>${n.label}</a>${sub}</li>`;
   }).join("");
   return `
 <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
-<header class="site-header${active === "home" ? "" : " is-solid"}">
+<header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="logo" href="/" aria-label="${site.name} – úvodní stránka">
+    <a class="logo" href="/" aria-label="${site.name}, úvodní stránka">
       <img src="/assets/img/logo.svg" width="210" height="34" alt="${site.name}">
     </a>
     <nav class="nav" aria-label="Hlavní navigace"><ul>${links}</ul></nav>
     <div class="header-cta">
-      <a class="header-phone" href="tel:${site.phoneLink}">${site.phoneDisplay}</a>
+      <a class="phone-link" href="tel:${site.phoneLink}">${site.phoneDisplay}</a>
       <a class="btn btn--gold btn--sm" href="${FORM}">Nezávazná poptávka</a>
     </div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Otevřít menu"><span></span></button>
@@ -124,8 +124,8 @@ function footer() {
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="logo" href="/" aria-label="${site.name} – úvodní stránka"><img src="/assets/img/logo.svg" width="210" height="34" alt="${site.name}" loading="lazy"></a>
-        <p>Stavební partner z Ostravy. Rekonstrukce, stavby a služby kolem nemovitostí v Moravskoslezském kraji – ve spojení s realitní kanceláří ${site.realityName}.</p>
+        <a class="logo" href="/" aria-label="${site.name}, úvodní stránka"><img src="/assets/img/logo.svg" width="210" height="34" alt="${site.name}" loading="lazy"></a>
+        <p>Stavební partner z Ostravy. Rekonstrukce, stavby a služby kolem nemovitostí v Moravskoslezském kraji. Ve spojení s realitní kanceláří ${site.realityName}.</p>
       </div>
       <div>
         <p class="footer-title">Služby</p>
@@ -150,10 +150,9 @@ function footer() {
         </ul>
       </div>
     </div>
-    <p class="footer-word" aria-hidden="true">SváMi Stav</p>
     <div class="footer-bottom">
       <p class="mb-0">© <span data-year>${new Date().getFullYear()}</span> ${site.name}${company ? ` · ${esc(company)}` : ""}<!-- TODO: název firmy a IČO --></p>
-      <ul class="footer-links" style="display:flex;flex-wrap:wrap;gap:0.5rem 1.5rem">
+      <ul class="footer-links">
         <li><a href="/zasady-ochrany-osobnich-udaju/">Zásady ochrany osobních údajů</a></li>
         <li><a href="/cookies/">Cookies</a></li>
         <li><button type="button" data-open-cookies>Nastavení cookies</button></li>
@@ -206,7 +205,7 @@ function businessSchema() {
     email: site.email,
     logo: abs("/assets/img/logo.svg"),
     image: abs(imgUrl("havirov-po-kuchyne")),
-    description: "Stavební partner z Ostravy – rekonstrukce, stavby, cenové odhady, stěhování, přímý odkup nemovitostí a grafické návrhy.",
+    description: "Stavební partner z Ostravy: rekonstrukce, stavby, cenové odhady, stěhování, přímý odkup nemovitostí a grafické návrhy.",
     areaServed: [{ "@type": "City", name: "Ostrava" }, { "@type": "AdministrativeArea", name: "Moravskoslezský kraj" }],
     parentOrganization: { "@type": "RealEstateAgent", name: "Reality SváMi s.r.o.", url: site.realityUrl },
   };
@@ -259,8 +258,8 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="canon
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=${VERSION}">
 ${[businessSchema(), ...schema].map(jsonLd).join("\n")}
 </head>
@@ -276,7 +275,15 @@ ${footer()}
 `;
 }
 
+/** Česká typografie: jednopísmenné předložky a spojky nezůstanou na konci řádku. */
+function nbsp(html) {
+  return html.replace(/(<script[\s\S]*?<\/script>|<[^>]+>)|([^<]+)/g, (m, tag, text) =>
+    tag ? tag : text.replace(/(^|[\s(])([kKsSvVzZoOuUaAiI]) /g, "$1$2\u00a0")
+  );
+}
+
 function write(path, html) {
+  html = nbsp(html);
   const file = path.endsWith(".html") ? join(OUT, path) : join(OUT, path, "index.html");
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
@@ -284,76 +291,74 @@ function write(path, html) {
 
 // ---------------------------------------------------------------------------
 // Sdílené sekce
+// Pravidla vzhledu: ANTI-SLOP.md (žádné kurzivy, zvýrazněná slova, karty, animace).
 // ---------------------------------------------------------------------------
-function eyebrow(num, text) {
-  return `<p class="eyebrow">${num ? `<span class="eyebrow__num">${num}</span> ` : ""}${text}</p>`;
-}
-
 function breadcrumbs(crumbs) {
   return `<nav class="breadcrumbs" aria-label="Drobečková navigace"><ol>${crumbs
     .map((c, i) => (i === crumbs.length - 1 ? `<li aria-current="page">${c.label}</li>` : `<li><a href="${c.href}">${c.label}</a></li>`))
     .join("")}</ol></nav>`;
 }
 
-function serviceCards(headingLevel = "h3") {
-  return `<div class="services">${services
+const phoneLink = (label = site.phoneDisplay) => `<a class="phone-link" href="tel:${site.phoneLink}">${icon("phone")} ${label}</a>`;
+
+function serviceList(level = "h3") {
+  return `<ul class="service-list">${services
     .map(
-      (s, i) => `
-    <a class="service-card reveal" style="--d:${(i % 3) * 0.08}s" href="/sluzby/${s.slug}/">
-      <div class="service-card__img">${img(s.image, { alt: "", sizes: "(min-width: 1080px) 400px, (min-width: 700px) 50vw, 100vw", max: 960 })}</div>
-      <div class="service-card__top"><${headingLevel}>${s.name}</${headingLevel}><span class="service-card__num">0${i + 1}</span></div>
-      <p>${s.short}</p>
-      <span class="service-card__more">Více o službě ${arrow}</span>
-    </a>`
+      (s) => `
+  <li><a href="/sluzby/${s.slug}/"><${level}>${s.name}</${level}><p>${s.short}</p><span>Více o službě ${arrow}</span></a></li>`
     )
-    .join("")}</div>`;
+    .join("")}
+</ul>`;
 }
 
-function projectCards() {
-  return `<div class="projects">${projects
+function projectGrid(list = projects, level = "h3") {
+  return `<div class="projects">${list
     .map(
       (p, i) => `
-    <a class="project-card reveal" style="--d:${i * 0.1}s" href="/realizace/${p.slug}/">
-      <div class="project-card__img">${img(p.cover, { alt: `${p.name} – hotová rekonstrukce`, sizes: "(min-width: 800px) 50vw, 100vw" })}</div>
-      ${p.before ? '<span class="project-card__badge">Před / po</span>' : ""}
-      <div class="project-card__body">
-        <span class="project-card__meta">${p.type} · ${p.location}</span>
-        <h3>${p.name}</h3>
-      </div>
-    </a>`
+  <a class="project" href="/realizace/${p.slug}/">
+    <div class="project__img">${img(p.cover, { alt: `${p.name}, hotová rekonstrukce`, sizes: i === 0 ? "(min-width: 860px) 58vw, 100vw" : "(min-width: 860px) 42vw, 100vw" })}</div>
+    <${level}>${p.name}</${level}>
+    <p>${p.type} · ${p.location}${p.before ? " · fotky před a po" : ""}</p>
+  </a>`
     )
-    .join("")}</div>`;
+    .join("")}
+</div>`;
 }
 
-function stepsSection(num = "04", alt = true) {
+function stepsSection(alt = false) {
   return `
 <section class="section${alt ? " section--alt" : ""}" aria-labelledby="postup-title">
-  <div class="wrap">
-    <div class="section-head section-head--split">
-      <div>${eyebrow(num, "Jak spolupráce probíhá")}<h2 id="postup-title">Čtyři kroky k <span class="accent">hotovému</span> dílu</h2></div>
-      <p class="lead">Od prvního telefonátu až po předání víte, co se děje, kdo za co odpovídá a kolik to bude stát.</p>
+  <div class="wrap split">
+    <div>
+      <h2 id="postup-title">Jak to probíhá</h2>
+      <p class="muted">Od prvního telefonátu po předání víte, co se děje, kdo za co odpovídá a kolik to bude stát.</p>
     </div>
-    <ol class="steps">${steps
-      .map(([t, d], i) => `<li class="step reveal" style="--d:${i * 0.1}s"><span class="step__num" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`)
-      .join("")}</ol>
+    <ol class="steps">${steps.map(([t, d]) => `<li><div><h3>${t}</h3><p>${d}</p></div></li>`).join("")}</ol>
   </div>
 </section>`;
 }
 
-function faqList(faq) {
-  return `<div class="faq">${faq
-    .map(([q, a]) => `<details class="reveal"><summary>${q}</summary><div class="faq__answer"><p>${a}</p></div></details>`)
-    .join("")}</div>`;
+function faqSection(faq, id, intro) {
+  return `
+<section class="section" aria-labelledby="${id}">
+  <div class="wrap split">
+    <div>
+      <h2 id="${id}">Časté otázky</h2>
+      <p class="muted">${intro}</p>
+    </div>
+    <div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><div class="faq__answer"><p>${a}</p></div></details>`).join("")}</div>
+  </div>
+</section>`;
 }
 
-function leadForm({ preselect = "", heading = "Nezávazná poptávka", intro = "" } = {}) {
+function leadForm({ preselect = "", heading = "Nezávazná poptávka", level = "h2" } = {}) {
   const options = formServices
     .map((o) => `<option value="${o.value}"${o.value === preselect ? " selected" : ""}>${o.label}</option>`)
     .join("");
   return `
 <div class="form-card" id="poptavka">
-  <h3>${heading}</h3>
-  <p>${intro || "Vyplňte pár údajů a ozveme se vám. Spěcháte? Volejte <a class=\"text-link\" href=\"tel:" + site.phoneLink + "\">" + site.phoneDisplay + "</a>."}</p>
+  <${level}>${heading}</${level}>
+  <p>Vyplňte pár údajů a ozveme se vám. Spěcháte? Volejte <a class="text-link" href="tel:${site.phoneLink}">${site.phoneDisplay}</a>.</p>
   <form class="form" data-lead-form action="#" method="post">
     <div class="form__row form__row--2">
       <div class="field">
@@ -388,7 +393,7 @@ function leadForm({ preselect = "", heading = "Nezávazná poptávka", intro = "
     </div>
     <div class="field">
       <label for="f-zprava">Stručný popis</label>
-      <textarea id="f-zprava" name="zprava" rows="4" placeholder="Co plánujete, jak velký je prostor, kdy byste chtěli začít…"></textarea>
+      <textarea id="f-zprava" name="zprava" rows="4" placeholder="Co plánujete, jak velký je prostor, kdy byste chtěli začít"></textarea>
     </div>
     <div class="hp" aria-hidden="true">
       <label for="f-web">Nevyplňujte toto pole</label>
@@ -400,7 +405,7 @@ function leadForm({ preselect = "", heading = "Nezávazná poptávka", intro = "
     </div>
     <p class="field__error" id="e-souhlas" data-error-for="souhlas" aria-live="polite"></p>
     <div class="form__status" role="status" aria-live="polite"></div>
-    <button class="btn btn--gold btn--block" type="submit">Odeslat poptávku ${arrow}</button>
+    <button class="btn btn--gold btn--block" type="submit">Odeslat poptávku</button>
     <p class="form__note">Pole označená <span class="req">*</span> jsou povinná. Poptávka je nezávazná.</p>
   </form>
 </div>`;
@@ -409,77 +414,71 @@ function leadForm({ preselect = "", heading = "Nezávazná poptávka", intro = "
 function contactList() {
   return `
 <ul class="contact-list">
-  <li><a href="tel:${site.phoneLink}"><span class="contact-list__icon">${icon("phone")}</span><span><small>Telefon</small><strong>${site.phoneDisplay}</strong></span></a></li>
-  <li><a href="mailto:${site.email}"><span class="contact-list__icon">${icon("mail")}</span><span><small>E-mail</small><strong>${site.email}</strong></span></a></li>
+  <li><small>Telefon</small><a href="tel:${site.phoneLink}">${site.phoneDisplay}</a></li>
+  <li><small>E-mail</small><a href="mailto:${site.email}">${site.email}</a></li>
   ${
     hasAddress()
-      ? `<li><span class="contact-list__static"><span class="contact-list__icon">${icon("pin")}</span><span><small>Adresa</small><strong>${esc(addressLine())}</strong></span></span></li>`
+      ? `<li><small>Adresa</small><strong>${esc(addressLine())}</strong></li>`
       : `<!-- TODO: adresa (generator/content.mjs → site.address) -->
-  <li><span class="contact-list__static"><span class="contact-list__icon">${icon("pin")}</span><span><small>Působíme</small><strong>${site.areaServed}</strong></span></span></li>`
+  <li><small>Působíme</small><strong>${site.areaServed}</strong></li>`
   }
 </ul>
 ${
   site.contactPerson.name
-    ? `<p class="muted">Vaše kontaktní osoba: <strong>${esc(site.contactPerson.name)}</strong>${site.contactPerson.role ? `, ${esc(site.contactPerson.role)}` : ""}</p>`
-    : "<!-- TODO: kontaktní osoba (jméno, fotka) – volitelné -->"
+    ? `<p class="muted">Kontaktní osoba: <strong>${esc(site.contactPerson.name)}</strong>${site.contactPerson.role ? `, ${esc(site.contactPerson.role)}` : ""}</p>`
+    : "<!-- TODO: kontaktní osoba (jméno, fotka), volitelné -->"
 }`;
 }
 
-function contactSection({ num = "", preselect = "", title = "Pojďme probrat váš <span class=\"accent\">projekt</span>", id = "kontakt" } = {}) {
+function contactSection({ preselect = "", title = "Napište nám, nebo zavolejte", id = "kontakt", alt = false } = {}) {
   return `
-<section class="section section--line grid-bg" id="${id}" aria-labelledby="${id}-title">
+<section class="section${alt ? " section--alt" : ""}" id="${id}" aria-labelledby="${id}-title">
   <div class="wrap contact">
-    <div class="reveal">
-      ${eyebrow(num, "Kontakt")}
+    <div>
       <h2 id="${id}-title">${title}</h2>
-      <p class="lead">Napište nám, co plánujete, nebo rovnou zavolejte. Prohlídku i cenovou nabídku domluvíme nezávazně.</p>
+      <p class="lead">Popište, co plánujete. Prohlídku i cenovou nabídku domluvíme nezávazně.</p>
       ${contactList()}
     </div>
-    <div class="reveal" style="--d:.1s">${leadForm({ preselect })}</div>
+    ${leadForm({ preselect, level: "h3" })}
   </div>
 </section>`;
 }
 
-function ctaBand(text = "Máte nemovitost, se kterou chcete pohnout?", sub = "Zavolejte nám nebo pošlete nezávaznou poptávku. Poradíme, co dává smysl.") {
+function realitySection(alt = true) {
   return `
-<section class="section section--tight">
-  <div class="wrap">
-    <div class="cta-band reveal">
-      <div><h2>${text}</h2><p>${sub}</p></div>
-      <div class="btn-row">
-        <a class="btn btn--gold" href="#poptavka">Nezávazná poptávka ${arrow}</a>
-        <a class="btn" href="tel:${site.phoneLink}">${icon("phone")} ${site.phoneDisplay}</a>
-      </div>
-    </div>
-  </div>
-</section>`;
-}
-
-function realitySection(num = "05") {
-  return `
-<section class="section section--alt" aria-labelledby="reality-title">
-  <div class="wrap reality">
-    <div class="reveal">
-      ${eyebrow(num, site.realityName)}
-      <h2 id="reality-title">Stavba a reality <span class="accent">pod jednou střechou</span></h2>
-      <p class="lead">Součástí SváMi Stavu je také naše realitní kancelář ${site.realityName}. Díky tomu vám pomůžeme s celou cestou – od odhadu ceny a koupě či prodeje přes rekonstrukci až po stěhování.</p>
-      <ul class="ticks">
+<section class="section${alt ? " section--alt" : ""}" aria-labelledby="reality-title">
+  <div class="wrap cols-2">
+    <div>
+      <h2 id="reality-title">${site.realityName}</h2>
+      <p class="lead">Součástí SváMi Stavu je také naše realitní kancelář ${site.realityName}. Pomůžeme vám s odhadem ceny, koupí nebo prodejem, rekonstrukcí i stěhováním.</p>
+      <ul class="plain-list">
         <li>Odhad ceny nemovitosti i nákladů na rekonstrukci</li>
         <li>Prodej, pronájem nebo přímý odkup nemovitosti</li>
-        <li>Rekonstrukce před prodejem pro vyšší hodnotu</li>
-        <li>Jeden partner místo několika firem</li>
+        <li>Rekonstrukce před prodejem</li>
       </ul>
-      <a class="btn" href="${site.realityUrl}" rel="noopener" target="_blank">Web ${site.realityName} ${icon("ext")}</a>
+      <p class="mt-2 mb-0"><a class="text-link" href="${site.realityUrl}" rel="noopener" target="_blank">Web ${site.realityName}</a></p>
     </div>
-    <div class="reveal" style="--d:.1s">
-      <p class="dimension">Vybrané nemovitosti ${site.realityName}</p>
+    <div>
+      <h3>Vybrané nabídky</h3>
       <!-- TODO: ověřit, zda jsou nabídky stále aktuální -->
-      <div class="estates mt-0" style="margin-top:1.25rem">${estates
-        .map((e) => `<figure class="estate">${img(e.image, { alt: `${e.title}, ${e.place}`, sizes: "(min-width: 960px) 320px, 50vw", max: 640 })}<figcaption><strong>${e.title}</strong><span>${e.place}</span></figcaption></figure>`)
+      <div class="estates">${estates
+        .map((e) => `<figure class="estate">${img(e.image, { alt: `${e.title}, ${e.place}`, sizes: "(min-width: 960px) 300px, 50vw", max: 640 })}<figcaption><strong>${e.title}</strong><span>${e.place}</span></figcaption></figure>`)
         .join("")}</div>
     </div>
   </div>
 </section>`;
+}
+
+function beforeAfter(p, { eager = false, sizes = "(min-width: 1240px) 1240px, 100vw" } = {}) {
+  return `
+<div class="ba" style="--pos:50%">
+  ${img(p.before, { alt: `${p.name}, stav během rekonstrukce`, sizes, eager })}
+  ${img(p.after, { alt: `${p.name}, stav po rekonstrukci`, sizes, cls: "ba__after", eager })}
+  <span class="ba__label ba__label--before" aria-hidden="true">Před</span>
+  <span class="ba__label ba__label--after" aria-hidden="true">Po</span>
+  <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Porovnání před a po rekonstrukci, posuňte jezdec">
+  <span class="ba__handle" aria-hidden="true"></span>
+</div>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -490,114 +489,61 @@ function realitySection(num = "05") {
 function pageHome() {
   const havirov = projects.find((p) => p.before);
   const body = `
-<section class="hero grid-bg" id="uvod">
-  <div class="wrap hero__grid">
-    <div>
-      <p class="eyebrow reveal">${site.tagline}</p>
-      <h1 class="reveal" style="--d:.05s">Rekonstrukce a stavby <span class="accent">bez starostí</span></h1>
-      <p class="lead reveal" style="--d:.12s">Opravíme, postavíme a postaráme se o vše kolem nemovitosti – od cenového odhadu přes návrh a realizaci až po stěhování. Pro majitele bytů, domů i investory v Ostravě a Moravskoslezském kraji.</p>
-      <div class="btn-row reveal" style="--d:.18s">
-        <a class="btn btn--gold" href="#poptavka">Nezávazná poptávka ${arrow}</a>
-        <a class="btn" href="tel:${site.phoneLink}">${icon("phone")} Zavolat ${site.phoneDisplay}</a>
-      </div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <h1 id="hero-title">Rekonstrukce a stavby v Ostravě a okolí</h1>
+    <p class="lead">Rekonstruujeme byty a domy, stavíme a pomáháme s tím, co k nemovitosti patří: cenový odhad, návrh, stěhování nebo prodej přes naši realitní kancelář ${site.realityName}.</p>
+    <div class="btn-row">
+      <a class="btn btn--gold" href="#poptavka">Nezávazná poptávka</a>
+      ${phoneLink()}
     </div>
-    <div class="hero__media reveal" style="--d:.15s">
-      <span class="corners" aria-hidden="true"></span>
-      <div class="hero__photo">
-        ${img("havirov-po-kuchyne", { alt: "Hotová rekonstrukce bytu 3+kk v Havířově – bílá kuchyně a velkoformátová dlažba", sizes: "(min-width: 960px) 46vw, 100vw", eager: true })}
-        <p class="hero__tag"><span class="gold">Realizace</span><strong>Byt 3+kk, Havířov</strong></p>
-      </div>
-      <div class="hero__inset">
-        ${img("havirov-pred", { alt: "Stejný byt v Havířově během rekonstrukce", sizes: "220px", max: 640 })}
-        <span class="hero__inset-label">Před</span>
-      </div>
-    </div>
+    <ul class="hero__facts">
+      ${site.stats.map((s) => `<li><strong>${s.value}${s.suffix}</strong>${s.label}</li>`).join("")}
+    </ul>
   </div>
 </section>
-
-<section class="proof" aria-label="SváMi Stav v číslech">
-  <div class="wrap proof__grid">
-    ${site.stats
-      .map((s) => `<div class="proof__item"><p class="proof__num mb-0"><span data-count="${s.value}">${s.value}</span>${s.suffix ? `<sup>${s.suffix}</sup>` : ""}</p><p class="proof__label mb-0">${s.label}</p></div>`)
-      .join("")}
-  </div>
-</section>
+<figure class="wrap hero-media">
+  ${beforeAfter(havirov, { eager: true })}
+  <figcaption><span>${havirov.name}. Vlevo stav během rekonstrukce, vpravo po dokončení. Posuňte jezdcem.</span><a href="/realizace/${havirov.slug}/">Detail realizace</a></figcaption>
+</figure>
 
 <section class="section" id="sluzby" aria-labelledby="sluzby-title">
   <div class="wrap">
-    <div class="section-head section-head--split">
-      <div>${eyebrow("01", "Služby")}<h2 id="sluzby-title">Vše kolem nemovitosti <span class="accent">na jednom místě</span></h2></div>
-      <p class="lead">Ať už řešíte rekonstrukci, stavbu nebo reality – jsme SváMi. Vyberte si službu a podívejte se, co přesně zahrnuje.</p>
+    <div class="section-head">
+      <h2 id="sluzby-title">Služby</h2>
+      <p>Každá služba má vlastní stránku s rozsahem prací, tím, co ovlivňuje cenu, a odpověďmi na časté otázky.</p>
     </div>
-    ${serviceCards()}
+    ${serviceList()}
   </div>
 </section>
 
 <section class="section section--alt" id="portfolio" aria-labelledby="realizace-title">
   <div class="wrap">
-    <div class="section-head section-head--split">
-      <div>${eyebrow("02", "Realizace")}<h2 id="realizace-title">Projekty, které jsme <span class="accent">dokončili</span></h2></div>
-      <p class="lead">Výběr z našich realizací. Posuňte jezdcem a porovnejte stav před rekonstrukcí a po ní.</p>
+    <div class="section-head">
+      <h2 id="realizace-title">Realizace</h2>
+      <p>Dokončené rekonstrukce bytů v Havířově a Orlové.</p>
     </div>
-    <div class="split split--even" style="align-items:center">
-      <div class="reveal">${beforeAfter(havirov)}</div>
-      <div class="reveal" style="--d:.1s">
-        <p class="eyebrow">${havirov.type} · ${havirov.location}</p>
-        <h3>${havirov.name}</h3>
-        <p class="muted">${havirov.summary}</p>
-        <a class="link-arrow" href="/realizace/${havirov.slug}/">Detail realizace ${arrow}</a>
-      </div>
-    </div>
-    <div class="mt-3">${projectCards()}</div>
-    <p class="center mt-2"><a class="btn" href="/realizace/">Všechny realizace ${arrow}</a></p>
+    ${projectGrid()}
+    <p class="mt-2 mb-0"><a class="text-link" href="/realizace/">Všechny realizace</a></p>
   </div>
 </section>
 
-<section class="section" aria-labelledby="proc-title">
-  <div class="wrap">
-    <div class="section-head section-head--split">
-      <div>${eyebrow("03", "Proč SváMi Stav")}<h2 id="proc-title">Bezstarostný průběh, <span class="accent">profesionální</span> provedení</h2></div>
-      <p class="lead">Máme přes 5 let zkušeností v oboru realit a stavebnictví. Víme, co nemovitosti přidá hodnotu – a co jen zbytečně prodraží stavbu.</p>
-    </div>
-    <div class="card-grid card-grid--3">
-      ${[
-        ["hammer", "Jeden partner na vše", "Rekonstrukci, stavbu, odhad i stěhování řešíte s jednou firmou a jednou kontaktní osobou."],
-        ["pen", "Výsledek uvidíte předem", "Vlastní interní tým připraví návrhy a realistické vizualizace ještě před začátkem prací."],
-        ["chart", "Pohled realitního trhu", "Díky Reality SváMi víme, které úpravy nemovitosti skutečně přidají na hodnotě."],
-      ]
-        .map(([ic, t, d], i) => `<div class="card reveal" style="--d:${i * 0.08}s">${icon(ic, "card__icon")}<h3>${t}</h3><p>${d}</p></div>`)
-        .join("")}
-    </div>
-  </div>
-</section>
-
-${stepsSection("04")}
-${realitySection("05")}
+${stepsSection()}
+${realitySection()}
 
 <!--
   TODO: Reference a recenze klientů.
-  Sekce je připravená, ale skrytá, dokud nebudou k dispozici skutečné recenze
-  (se souhlasem klientů). Doplňte je do generator/build.mjs (funkce pageHome,
-  proměnná reviews) a sekci zobrazte. Recenze si nevymýšlejte.
+  Sekce zatím chybí, dokud nebudou k dispozici skutečné recenze (se souhlasem
+  klientů). Doplňte je do generator/build.mjs (funkce pageHome). Recenze si nevymýšlejte.
 -->
 
-<section class="section" aria-labelledby="faq-title">
-  <div class="wrap split">
-    <div class="split__sticky">
-      ${eyebrow("06", "Časté otázky")}
-      <h2 id="faq-title">Na co se nás <span class="accent">ptáte</span></h2>
-      <p class="lead">Nenašli jste odpověď? Zavolejte nám na <a class="text-link" href="tel:${site.phoneLink}">${site.phoneDisplay}</a>.</p>
-    </div>
-    ${faqList(homeFaq)}
-  </div>
-</section>
-
-${contactSection({ num: "07" })}`;
+${faqSection(homeFaq, "faq-title", `Nenašli jste odpověď? Zavolejte na <a class="text-link" href="tel:${site.phoneLink}">${site.phoneDisplay}</a>.`)}
+${contactSection({ alt: true })}`;
   write(
     "/",
     layout({
       path: "/",
-      title: "SváMi Stav – rekonstrukce a stavby v Ostravě bez starostí",
+      title: "SváMi Stav: rekonstrukce a stavby v Ostravě a okolí",
       description:
         "Stavební partner z Ostravy: rekonstrukce bytů a domů, stavby, cenové odhady, stěhování, přímý odkup nemovitostí a vizualizace. 50+ hotových zakázek. Nezávazná poptávka.",
       active: "home",
@@ -607,38 +553,25 @@ ${contactSection({ num: "07" })}`;
   );
 }
 
-function beforeAfter(p) {
-  return `
-<div class="ba" style="--pos:50%">
-  ${img(p.before, { alt: `${p.name} – stav před rekonstrukcí`, sizes: "(min-width: 960px) 50vw, 100vw" })}
-  ${img(p.after, { alt: `${p.name} – stav po rekonstrukci`, sizes: "(min-width: 960px) 50vw, 100vw", cls: "ba__after" })}
-  <span class="ba__label ba__label--before" aria-hidden="true">Před</span>
-  <span class="ba__label ba__label--after" aria-hidden="true">Po</span>
-  <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Porovnání před a po rekonstrukci – posuňte jezdec">
-  <span class="ba__handle" aria-hidden="true"></span>
-</div>`;
-}
-
 // ---- Přehled služeb ----
 function pageServices() {
   const crumbs = [{ href: "/", label: "Úvod" }, { href: "/sluzby/", label: "Služby" }];
   const body = `
-<section class="page-hero grid-bg">
+<section class="page-hero">
   <div class="wrap">
     ${breadcrumbs(crumbs)}
-    ${eyebrow("", "Služby")}
-    <h1>Šest služeb, <span class="accent">jeden partner</span></h1>
-    <p class="lead">Rekonstrukce, stavby a vše, co s nemovitostí souvisí. Vyberte si, s čím vám můžeme pomoci.</p>
+    <h1>Služby</h1>
+    <p class="lead">Rekonstrukce, stavby a to, co s nemovitostí souvisí. Vyberte službu a podívejte se, co přesně zahrnuje.</p>
   </div>
 </section>
-<section class="section"><div class="wrap">${serviceCards("h2")}</div></section>
-${stepsSection("", true)}
+<section class="section section--first" aria-label="Seznam služeb"><div class="wrap">${serviceList("h2")}</div></section>
+${stepsSection(true)}
 ${contactSection({})}`;
   write(
     "/sluzby/",
     layout({
       path: "/sluzby/",
-      title: "Služby – rekonstrukce, stavby, odhady, stěhování a odkup",
+      title: "Služby: rekonstrukce, stavby, odhady, stěhování a odkup",
       description:
         "Přehled služeb SváMi Stav: rekonstrukce, stavby, cenový odhad nemovitosti, stěhování, přímý odkup nemovitostí a grafické návrhy. Ostrava a Moravskoslezský kraj.",
       active: "sluzby",
@@ -649,87 +582,70 @@ ${contactSection({})}`;
 }
 
 // ---- Detail služby ----
-function pageService(s, idx) {
+function pageService(s) {
   const crumbs = [{ href: "/", label: "Úvod" }, { href: "/sluzby/", label: "Služby" }, { href: `/sluzby/${s.slug}/`, label: s.name }];
   const others = services.filter((o) => o.slug !== s.slug);
   const related = projects.length && (s.slug === "rekonstrukce" || s.slug === "graficke-navrhy");
   const body = `
-<section class="page-hero grid-bg">
-  <div class="wrap page-hero__grid page-hero__grid--media">
-    <div>
-      ${breadcrumbs(crumbs)}
-      ${eyebrow(`0${idx + 1}`, s.name)}
-      <h1>${s.h1}</h1>
-      <p class="lead">${s.intro}</p>
-      <div class="btn-row">
-        <a class="btn btn--gold" href="#poptavka">Nezávazná poptávka ${arrow}</a>
-        <a class="btn" href="tel:${site.phoneLink}">${icon("phone")} ${site.phoneDisplay}</a>
-      </div>
-    </div>
-    <div class="hero__media">
-      <span class="corners" aria-hidden="true"></span>
-      <div class="page-hero__img">${img(s.image, { alt: "", sizes: "(min-width: 960px) 45vw, 100vw", eager: true })}</div>
+<section class="page-hero">
+  <div class="wrap">
+    ${breadcrumbs(crumbs)}
+    <h1>${s.h1}</h1>
+    <p class="lead">${s.intro}</p>
+    <div class="btn-row">
+      <a class="btn btn--gold" href="#poptavka">Nezávazná poptávka</a>
+      ${phoneLink()}
     </div>
   </div>
 </section>
+${
+  s.image
+    ? `<figure class="wrap hero-media">${img(s.image, { sizes: "(min-width: 1240px) 1240px, 100vw", eager: true })}<figcaption><span>${esc(IMG[s.image].alt)}</span></figcaption></figure>`
+    : "<!-- TODO: vlastní fotka k této službě (generator/images.py, content.mjs → image) -->"
+}
 
 <section class="section" aria-labelledby="co-zahrnuje">
-  <div class="wrap">
-    <div class="section-head section-head--split">
-      <div>${eyebrow("", "Co služba zahrnuje")}<h2 id="co-zahrnuje">Co pro vás <span class="accent">uděláme</span></h2></div>
-      <p class="lead">${s.short}</p>
+  <div class="wrap split">
+    <div>
+      <h2 id="co-zahrnuje">Co služba zahrnuje</h2>
+      <p class="muted">${s.short}</p>
     </div>
-    <div class="card-grid card-grid--3">
-      ${s.includes.map(([t, d], i) => `<div class="card reveal" style="--d:${(i % 3) * 0.08}s"><h3>${t}</h3><p>${d}</p></div>`).join("")}
-    </div>
+    <dl class="dl">${s.includes.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>
   </div>
 </section>
 
 <section class="section section--alt" aria-labelledby="pro-koho">
-  <div class="wrap split split--even">
-    <div class="reveal">
-      ${eyebrow("", "Pro koho")}
-      <h2 id="pro-koho">Pro koho se služba <span class="accent">hodí</span></h2>
-      <ul class="ticks mt-2">${s.forWhom.map((f) => `<li>${f}</li>`).join("")}</ul>
+  <div class="wrap cols-2">
+    <div>
+      <h2 id="pro-koho">Pro koho</h2>
+      <ul class="plain-list">${s.forWhom.map((f) => `<li>${f}</li>`).join("")}</ul>
     </div>
-    <div class="reveal" style="--d:.1s">
-      ${eyebrow("", "Cena")}
-      <h2>${s.priceFactorsTitle ? s.priceFactorsTitle : "Co ovlivňuje <span class=\"accent\">cenu</span>"}</h2>
-      <ol class="factors mt-2">${s.priceFactors.map(([t, d]) => `<li><div><strong>${t}</strong><span>${d}</span></div></li>`).join("")}</ol>
-      ${s.note ? `<p class="legal-note mt-2 mb-0">${s.note}</p>` : ""}
+    <div>
+      <h2 id="cena">${s.priceFactorsTitle || "Co ovlivňuje cenu"}</h2>
+      <dl class="dl">${s.priceFactors.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>
+      ${s.note ? `<p class="note small">${s.note}</p>` : ""}
     </div>
   </div>
 </section>
 
-${stepsSection("", false)}
+${stepsSection()}
 
 ${
   related
     ? `<section class="section section--alt" aria-labelledby="ukazky"><div class="wrap">
-    <div class="section-head section-head--split"><div>${eyebrow("", "Realizace")}<h2 id="ukazky">Ukázky naší <span class="accent">práce</span></h2></div><p class="lead">Podívejte se, jak vypadají naše dokončené rekonstrukce.</p></div>
-    ${projectCards()}</div></section>`
+  <div class="section-head"><h2 id="ukazky">Realizace</h2><p>Dokončené rekonstrukce s fotografiemi a popisem prací.</p></div>
+  ${projectGrid()}
+</div></section>`
     : ""
 }
 
-<section class="section" aria-labelledby="faq-sluzba">
-  <div class="wrap split">
-    <div class="split__sticky">
-      ${eyebrow("", "Časté otázky")}
-      <h2 id="faq-sluzba">Na co se <span class="accent">ptáte</span></h2>
-      <p class="lead">${s.name} – odpovědi na nejčastější otázky. Další rádi zodpovíme po telefonu.</p>
-    </div>
-    ${faqList(s.faq)}
-  </div>
-</section>
+${faqSection(s.faq, "faq-sluzba", "Další otázky rádi zodpovíme po telefonu.")}
+${contactSection({ preselect: s.slug, title: s.ctaTitle || `Poptejte ${s.nameAcc}`, alt: true })}
 
-${contactSection({ preselect: s.slug, title: s.ctaTitle || `Poptejte <span class="accent">${s.nameAcc}</span>` })}
-
-<section class="section section--tight section--line" aria-labelledby="dalsi-sluzby">
+<section class="section" aria-labelledby="dalsi-sluzby">
   <div class="wrap">
-    <h2 id="dalsi-sluzby" class="h4" style="font-size:var(--fs-h3)">Další služby</h2>
-    <ul class="btn-row" style="list-style:none;padding:0;margin:1.25rem 0 0">
-      ${others.map((o) => `<li><a class="btn btn--sm" href="/sluzby/${o.slug}/">${o.name} ${arrow}</a></li>`).join("")}
-    </ul>
+    <h2 id="dalsi-sluzby" style="font-size:var(--fs-h3)">Další služby</h2>
+    <ul class="link-list">${others.map((o) => `<li><a href="/sluzby/${o.slug}/">${o.name}</a></li>`).join("")}</ul>
   </div>
 </section>`;
   write(
@@ -740,7 +656,7 @@ ${contactSection({ preselect: s.slug, title: s.ctaTitle || `Poptejte <span class
       description: s.metaDescription,
       active: "sluzby",
       body,
-      ogImage: s.image,
+      ogImage: s.image || "og-image",
       schema: [
         breadcrumbSchema(crumbs),
         faqSchema(s.faq),
@@ -750,28 +666,25 @@ ${contactSection({ preselect: s.slug, title: s.ctaTitle || `Poptejte <span class
   );
 }
 
-// ---- Realizace – přehled ----
+// ---- Realizace: přehled ----
 function pageProjects() {
   const crumbs = [{ href: "/", label: "Úvod" }, { href: "/realizace/", label: "Realizace" }];
   const body = `
-<section class="page-hero grid-bg">
+<section class="page-hero">
   <div class="wrap">
     ${breadcrumbs(crumbs)}
-    ${eyebrow("", "Realizace")}
-    <h1>Naše <span class="accent">realizace</span></h1>
-    <p class="lead">Výběr z více než 50 dokončených zakázek. Každý projekt má vlastní stránku s fotografiemi a popisem prací.</p>
+    <h1>Realizace</h1>
+    <p class="lead">Výběr z dokončených zakázek. Každý projekt má vlastní stránku s fotografiemi a popisem prací.</p>
     <!-- TODO: doplnit další realizace (generator/content.mjs → projects) a fotky -->
   </div>
 </section>
-<section class="section" aria-labelledby="prehled-realizaci"><div class="wrap"><h2 id="prehled-realizaci" class="sr-only">Přehled realizací</h2>${projectCards()}</div></section>
-${realitySection("")}
-${ctaBand("Chcete podobnou proměnu?", "Pošlete nám pár informací o své nemovitosti a připravíme nezávaznou nabídku.")}
-${contactSection({ preselect: "rekonstrukce" })}`;
+<section class="section section--first" aria-labelledby="prehled-realizaci"><div class="wrap"><h2 id="prehled-realizaci" class="sr-only">Přehled realizací</h2>${projectGrid()}</div></section>
+${contactSection({ preselect: "rekonstrukce", title: "Chcete podobnou rekonstrukci?", alt: true })}`;
   write(
     "/realizace/",
     layout({
       path: "/realizace/",
-      title: "Realizace – rekonstrukce bytů v Havířově a Orlové",
+      title: "Realizace: rekonstrukce bytů v Havířově a Orlové",
       description: "Ukázky realizací SváMi Stav: rekonstrukce bytu 3+kk v Havířově s porovnáním před a po a rekonstrukce bytu 1+kk v Orlové.",
       active: "realizace",
       body,
@@ -780,24 +693,19 @@ ${contactSection({ preselect: "rekonstrukce" })}`;
   );
 }
 
-// ---- Realizace – detail ----
+// ---- Realizace: detail ----
 function pageProject(p) {
   const crumbs = [{ href: "/", label: "Úvod" }, { href: "/realizace/", label: "Realizace" }, { href: `/realizace/${p.slug}/`, label: p.name }];
   const fact = (label, value) =>
     value ? `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>` : `<!-- TODO: ${label} (generator/content.mjs → projects) -->`;
   const others = projects.filter((o) => o.slug !== p.slug);
   const body = `
-<section class="page-hero grid-bg">
+<section class="page-hero">
   <div class="wrap">
     ${breadcrumbs(crumbs)}
-    ${eyebrow("", `${p.type} · ${p.location}`)}
     <h1>${p.name}</h1>
     <p class="lead">${p.summary}</p>
-  </div>
-</section>
-<section class="section section--tight">
-  <div class="wrap">
-    <dl class="facts reveal">
+    <dl class="facts mt-2">
       ${fact("Lokalita", p.location)}
       ${fact("Typ", `${p.type}, ${p.disposition}`)}
       ${fact("Rozsah prací", p.scope)}
@@ -808,9 +716,9 @@ function pageProject(p) {
 ${
   p.before
     ? `<section class="section section--alt" aria-labelledby="ba-title"><div class="wrap">
-  <div class="section-head section-head--split"><div>${eyebrow("", "Před a po")}<h2 id="ba-title">Porovnejte <span class="accent">proměnu</span></h2></div><p class="lead">Posuňte jezdcem doleva a doprava. Na klávesnici použijte šipky.</p></div>
-  <div class="reveal ba-wrap">${beforeAfter(p)}</div>
-  <p class="ba-note ba-wrap">Fotografie z průběhu rekonstrukce a po jejím dokončení. Úhel záběru se může mírně lišit.</p>
+  <div class="section-head"><h2 id="ba-title">Před a po</h2><p>Posuňte jezdcem doleva a doprava. Na klávesnici použijte šipky.</p></div>
+  <div class="ba-wrap">${beforeAfter(p, { sizes: "(min-width: 1020px) 980px, 100vw" })}</div>
+  <p class="muted small ba-wrap mt-2 mb-0">Fotografie z průběhu rekonstrukce a po jejím dokončení. Úhel záběru se liší.</p>
 </div></section>`
     : ""
 }
@@ -822,7 +730,7 @@ ${
       ${p.gallery
         .map((g) => {
           const m = IMG[g];
-          return `<button class="gallery__item reveal" type="button" data-lightbox="${imgUrl(g)}" aria-label="Zvětšit fotografii: ${esc(m.alt)}">${img(g, { sizes: "(min-width: 900px) 33vw, 50vw", max: 960 })}${(p.beforeImages || []).includes(g) ? "<figcaption>Před</figcaption>" : ""}</button>`;
+          return `<button class="gallery__item" type="button" data-lightbox="${imgUrl(g)}" aria-label="Zvětšit fotografii: ${esc(m.alt)}">${img(g, { sizes: "(min-width: 900px) 33vw, 50vw", max: 960 })}${(p.beforeImages || []).includes(g) ? "<figcaption>Před</figcaption>" : ""}</button>`;
         })
         .join("")}
     </div>
@@ -830,17 +738,15 @@ ${
 </section>
 ${
   others.length
-    ? `<section class="section section--alt" aria-labelledby="dalsi-title"><div class="wrap"><h2 id="dalsi-title">Další realizace</h2><div class="projects mt-2">${others
-        .map((o) => `<a class="project-card" href="/realizace/${o.slug}/"><div class="project-card__img">${img(o.cover, { alt: o.name, sizes: "(min-width: 800px) 50vw, 100vw" })}</div><div class="project-card__body"><span class="project-card__meta">${o.type} · ${o.location}</span><h3>${o.name}</h3></div></a>`)
-        .join("")}</div></div></section>`
+    ? `<section class="section section--alt" aria-labelledby="dalsi-title"><div class="wrap"><h2 id="dalsi-title">Další realizace</h2><div class="mt-2">${projectGrid(others)}</div></div></section>`
     : ""
 }
-${contactSection({ preselect: "rekonstrukce", title: "Chcete podobnou <span class=\"accent\">proměnu</span>?" })}`;
+${contactSection({ preselect: "rekonstrukce", title: "Chcete podobnou rekonstrukci?" })}`;
   write(
     `/realizace/${p.slug}/`,
     layout({
       path: `/realizace/${p.slug}/`,
-      title: `${p.name} – ${p.type.toLowerCase()}`,
+      title: `${p.name}: ${p.type.toLowerCase()}`,
       description: `${p.summary} Realizace SváMi Stav.`.slice(0, 300),
       active: "realizace",
       body,
@@ -854,29 +760,22 @@ ${contactSection({ preselect: "rekonstrukce", title: "Chcete podobnou <span clas
 function pageAbout() {
   const crumbs = [{ href: "/", label: "Úvod" }, { href: "/o-nas/", label: "O nás" }];
   const body = `
-<section class="page-hero grid-bg">
-  <div class="wrap page-hero__grid page-hero__grid--media">
-    <div>
-      ${breadcrumbs(crumbs)}
-      ${eyebrow("", "O nás")}
-      <h1>Stavíme s <span class="accent">pohledem</span> realitního trhu</h1>
-      <p class="lead">SváMi Stav je stavební partner z Ostravy, který propojuje řemeslo se zkušenostmi z realit. Za námi stojí více než 5 let v oboru a přes 50 dokončených zakázek.</p>
-    </div>
-    <div class="hero__media">
-      <span class="corners" aria-hidden="true"></span>
-      <div class="page-hero__img">${img("havirov-pred", { alt: "Rekonstrukce bytu v průběhu prací", sizes: "(min-width: 960px) 45vw, 100vw", eager: true })}</div>
-    </div>
+<section class="page-hero">
+  <div class="wrap">
+    ${breadcrumbs(crumbs)}
+    <h1>Stavební firma z Ostravy, která zná realitní trh</h1>
+    <p class="lead">SváMi Stav propojuje řemeslo se zkušenostmi z realit. Za námi je více než 5 let v oboru a přes 50 dokončených zakázek.</p>
   </div>
 </section>
 
 <section class="section" aria-labelledby="pribeh">
   <div class="wrap split">
-    <div class="split__sticky">${eyebrow("", "Kdo jsme")}<h2 id="pribeh">Proč <span class="accent">SváMi</span> Stav</h2></div>
-    <div class="reveal">
+    <div><h2 id="pribeh">Kdo jsme</h2></div>
+    <div>
       <!-- TODO: doplnit skutečný příběh firmy (kdy a jak vznikla, kdo za ní stojí). Text níže vychází jen z ověřených údajů. -->
-      <p class="lead">Majitelé nemovitostí často řeší víc věcí najednou: kolik byt stojí, co se vyplatí opravit, kdo to udělá a jak se pak přestěhovat. Proto jsme stavbu a reality spojili pod jednu střechu.</p>
-      <p class="muted">SváMi Stav zajišťuje rekonstrukce, stavby a navazující služby. Realitní kancelář ${site.realityName} se stará o odhady, prodej, pronájem a výkup nemovitostí. Díky tomu se navzájem doplňujeme – stavební tým ví, co nemovitosti přidá hodnotu, a makléři vědí, kolik úpravy stojí a jak dlouho trvají.</p>
-      <p class="muted">Máme vlastní interní tým pro grafické návrhy a vizualizace a spolupracujeme s více než deseti stálými partnery z řad řemeslníků a dodavatelů.</p>
+      <p class="lead">Majitelé nemovitostí často řeší víc věcí najednou: kolik byt stojí, co se vyplatí opravit, kdo to udělá a jak se pak přestěhovat. Proto jsme stavbu a reality spojili.</p>
+      <p class="muted">SváMi Stav zajišťuje rekonstrukce, stavby a navazující služby. Realitní kancelář ${site.realityName} se stará o odhady, prodej, pronájem a výkup nemovitostí. Stavební tým tak ví, co nemovitosti přidá hodnotu, a makléři vědí, kolik úpravy stojí a jak dlouho trvají.</p>
+      <p class="muted">Máme vlastní tým pro grafické návrhy a vizualizace a spolupracujeme s více než deseti stálými partnery z řad řemeslníků a dodavatelů.</p>
       <dl class="facts mt-2">
         ${site.stats.map((s) => `<div><dt>${s.label}</dt><dd>${s.value}${s.suffix}</dd></div>`).join("")}
       </dl>
@@ -884,50 +783,44 @@ function pageAbout() {
   </div>
 </section>
 
-<section class="section section--alt" aria-labelledby="proc">
-  <div class="wrap">
-    <div class="section-head section-head--split">
-      <div>${eyebrow("", "Proč si vybrat nás")}<h2 id="proc">Na čem si <span class="accent">zakládáme</span></h2></div>
-      <p class="lead">Chceme, aby spolupráce s námi byla přehledná od prvního telefonátu až po předání.</p>
+<section class="section section--alt" aria-labelledby="jak-pracujeme">
+  <div class="wrap split">
+    <div>
+      <h2 id="jak-pracujeme">Jak pracujeme</h2>
+      <p class="muted">Chceme, aby spolupráce byla přehledná od prvního telefonátu až po předání.</p>
     </div>
-    <div class="card-grid card-grid--3">
+    <dl class="dl dl--2">
       ${[
         ["Jedna kontaktní osoba", "Nemusíte obvolávat řemeslníky. Víte, komu zavolat, a máte přehled o průběhu."],
-        ["Jasná nabídka předem", "Před zahájením prací dostanete přehlednou cenovou nabídku a harmonogram."],
-        ["Výsledek uvidíte předem", "Díky vizualizacím se rozhodujete podle obrázků, ne podle odhadu."],
+        ["Nabídka předem", "Před zahájením prací dostanete cenovou nabídku a harmonogram."],
+        ["Vizualizace před stavbou", "Rozhodujete se podle obrázků, ne podle odhadu."],
         ["Stavba i reality", "Poradíme, které úpravy se vyplatí, a pomůžeme s prodejem, koupí i stěhováním."],
-        ["Kvalita a detail", "Důraz na kvalitu, detail a dodržení domluvených termínů."],
+        ["Domluvené termíny", "Termíny a rozsah prací máte předem na papíře."],
         ["Místní znalost", "Pracujeme v Ostravě a okolí a známe místní trh i dodavatele."],
       ]
-        .map(([t, d], i) => `<div class="card reveal" style="--d:${(i % 3) * 0.08}s"><h3>${t}</h3><p>${d}</p></div>`)
+        .map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`)
         .join("")}
-    </div>
+    </dl>
   </div>
 </section>
 
 <section class="section" aria-labelledby="oblast">
-  <div class="wrap split split--even">
-    <div class="reveal">
-      ${eyebrow("", "Oblast působení")}
-      <h2 id="oblast">Ostrava a <span class="accent">Moravskoslezský</span> kraj</h2>
-      <p class="lead">Působíme v Ostravě a v celém Moravskoslezském kraji. Realizovali jsme například zakázky v Havířově a Orlové.</p>
-    </div>
-    <div class="reveal" style="--d:.1s">
-      <ul class="ticks ticks--2 mt-2">
-        ${["Ostrava", "Havířov", "Orlová", "Frýdek-Místek"].map((c) => `<li>${c} a okolí</li>`).join("")}
-      </ul>
-      <!-- TODO: upravit seznam měst podle skutečné oblasti působení -->
-      <p class="muted small">Nevidíte svou obec? Napište nám – rádi se domluvíme.</p>
+  <div class="wrap split">
+    <div><h2 id="oblast">Kde působíme</h2></div>
+    <div>
+      <p class="lead">V Ostravě a v celém Moravskoslezském kraji. Realizovali jsme například zakázky v Havířově a Orlové.</p>
+      <!-- TODO: případně doplnit seznam obcí podle skutečné oblasti působení -->
+      <p class="muted mb-0">Nevidíte svou obec? Napište nám, rádi se domluvíme.</p>
     </div>
   </div>
 </section>
-${realitySection("")}
+${realitySection()}
 ${contactSection({})}`;
   write(
     "/o-nas/",
     layout({
       path: "/o-nas/",
-      title: "O nás – stavební partner z Ostravy propojený s realitami",
+      title: "O nás: stavební partner z Ostravy propojený s realitami",
       description:
         "SváMi Stav propojuje stavební řemeslo a realitní kancelář Reality SváMi. 5+ let zkušeností, 50+ hotových zakázek, Ostrava a Moravskoslezský kraj.",
       active: "o-nas",
@@ -942,15 +835,14 @@ function pageContact() {
   const crumbs = [{ href: "/", label: "Úvod" }, { href: "/kontakt/", label: "Kontakt" }];
   const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(hasAddress() ? addressLine() : site.mapQuery)}&t=m&z=${hasAddress() ? 15 : 10}&output=embed`;
   const body = `
-<section class="page-hero grid-bg">
+<section class="page-hero">
   <div class="wrap">
     ${breadcrumbs(crumbs)}
-    ${eyebrow("", "Kontakt")}
-    <h1>Ozvěte se, <span class="accent">rádi poradíme</span></h1>
+    <h1>Kontakt</h1>
     <p class="lead">Zavolejte, napište e-mail nebo vyplňte formulář. Prohlídku i cenovou nabídku domluvíme nezávazně.</p>
   </div>
 </section>
-<section class="section" aria-label="Kontaktní údaje a formulář">
+<section class="section section--first" aria-label="Kontaktní údaje a formulář">
   <div class="wrap contact">
     <div>
       <h2 style="font-size:var(--fs-h3)">Kontaktní údaje</h2>
@@ -965,9 +857,8 @@ function pageContact() {
   <div class="wrap">
     <h2 id="mapa-title" style="font-size:var(--fs-h3)">Mapa</h2>
     <!-- TODO: po doplnění adresy v generator/content.mjs se mapa zaměří na ni -->
-    <div class="map mt-2" data-map="${esc(mapSrc)}" data-map-title="Mapa – ${esc(hasAddress() ? addressLine() : site.areaServed)}">
+    <div class="map mt-2" data-map="${esc(mapSrc)}" data-map-title="Mapa: ${esc(hasAddress() ? addressLine() : site.areaServed)}">
       <div class="map__placeholder">
-        ${icon("pin", "card__icon")}
         <p>Mapa se načítá ze služby Google Maps, která může ukládat cookies. Zobrazíme ji až s vaším souhlasem.</p>
         <p><button class="btn btn--gold btn--sm" type="button" data-map-consent>Zobrazit mapu</button></p>
       </div>
@@ -978,7 +869,7 @@ function pageContact() {
     "/kontakt/",
     layout({
       path: "/kontakt/",
-      title: "Kontakt – telefon 774 242 502, info@svamistav.cz",
+      title: "Kontakt: telefon 774 242 502, info@svamistav.cz",
       description: "Kontaktujte SváMi Stav: telefon 774 242 502, e-mail info@svamistav.cz. Nezávazná poptávka rekonstrukce, stavby, odhadu či stěhování v Ostravě a okolí.",
       active: "kontakt",
       body,
@@ -994,19 +885,18 @@ function pageLegal(path, title, description, html, crumbLabel) {
 <section class="page-hero">
   <div class="wrap">${breadcrumbs(crumbs)}<h1>${title}</h1></div>
 </section>
-<section class="section"><div class="wrap"><div class="prose">${html}</div></div></section>`;
+<section class="section section--first"><div class="wrap"><div class="prose">${html}</div></div></section>`;
   write(path, layout({ path, title, description, active: "", body, schema: [breadcrumbSchema(crumbs)] }));
 }
 
 // ---- Děkujeme ----
 function pageThanks() {
   const body = `
-<section class="notfound grid-bg">
-  <div class="wrap wrap--narrow">
-    <p class="eyebrow" style="justify-content:center">Poptávka odeslána</p>
-    <h1>Děkujeme, <span class="accent">ozveme se</span></h1>
-    <p class="lead" style="margin-inline:auto">Vaši poptávku jsme přijali a co nejdříve se vám ozveme. Pokud spěcháte, zavolejte nám na <a class="text-link" href="tel:${site.phoneLink}">${site.phoneDisplay}</a>.</p>
-    <div class="btn-row" style="justify-content:center;margin-top:2rem"><a class="btn btn--gold" href="/">Zpět na úvod</a><a class="btn" href="/realizace/">Prohlédnout realizace</a></div>
+<section class="notice">
+  <div class="wrap">
+    <h1>Děkujeme, poptávku jsme přijali</h1>
+    <p class="lead">Ozveme se vám co nejdříve. Pokud spěcháte, zavolejte nám na <a class="text-link" href="tel:${site.phoneLink}">${site.phoneDisplay}</a>.</p>
+    <div class="btn-row mt-2"><a class="btn btn--gold" href="/">Zpět na úvod</a><a class="text-link" href="/realizace/">Prohlédnout realizace</a></div>
   </div>
 </section>`;
   write("/dekujeme/", layout({ path: "/dekujeme/", title: "Děkujeme za poptávku", description: "Poptávka byla odeslána. Ozveme se vám co nejdříve.", active: "", body, noindex: true }));
@@ -1015,27 +905,29 @@ function pageThanks() {
 // ---- 404 ----
 function page404() {
   const body = `
-<section class="notfound grid-bg">
-  <div class="wrap wrap--narrow">
-    <p class="notfound__code" aria-hidden="true">404</p>
-    <h1 style="font-size:var(--fs-h2)">Tahle stránka <span class="accent">neexistuje</span></h1>
-    <p class="lead" style="margin-inline:auto">Možná byla přesunuta, nebo je v adrese překlep. Zkuste některý z odkazů níže.</p>
-    <div class="btn-row" style="justify-content:center;margin-top:2rem">
-      <a class="btn btn--gold" href="/">Úvodní stránka</a>
-      <a class="btn" href="/sluzby/">Služby</a>
-      <a class="btn" href="/kontakt/">Kontakt</a>
-    </div>
+<section class="notice">
+  <div class="wrap">
+    <p class="notice__code" aria-hidden="true">404</p>
+    <h1 style="font-size:var(--fs-h2)">Tahle stránka neexistuje</h1>
+    <p class="lead">Možná byla přesunuta, nebo je v adrese překlep.</p>
+    <ul class="link-list mt-2">
+      <li><a href="/">Úvodní stránka</a></li>
+      <li><a href="/sluzby/">Služby</a></li>
+      <li><a href="/realizace/">Realizace</a></li>
+      <li><a href="/kontakt/">Kontakt</a></li>
+    </ul>
   </div>
 </section>`;
   write("/404.html", layout({ path: "/404.html", title: "Stránka nenalezena (404)", description: "Požadovaná stránka neexistuje.", active: "", body, noindex: true }));
 }
+
 
 // ---------------------------------------------------------------------------
 // Sestavení
 // ---------------------------------------------------------------------------
 pageHome();
 pageServices();
-services.forEach(pageService);
+services.forEach((s) => pageService(s));
 pageProjects();
 projects.forEach(pageProject);
 pageAbout();

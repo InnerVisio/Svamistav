@@ -28,11 +28,11 @@ IMAGES = {
     "havirov-pokoj": ("IMG_3250-scaled.jpg", "Světlý pokoj po rekonstrukci s bodovými světly a světlou podlahou"),
     "havirov-koupelna": ("IMG_3441-scaled.jpg", "Koupelna po rekonstrukci se sprchovým koutem a obklady v dekoru dřeva"),
     "orlova-kuchyne": ("1c2f3043-2a23-4d0a-866a-5ec9ed8d8a67.jpg", "Kuchyň v bytě 1+kk v Orlové po rekonstrukci – dřevodekor, bílá dvířka a LED podsvícení"),
-    "sluzba-stavby": ("20-000-000Kc-3.jpg", "Výstavba objektu s jeřábem"),
-    "sluzba-cenovy-odhad": ("20-000-000Kc.jpg", "Moderní rodinný dům s cenovkou"),
-    "sluzba-graficke-navrhy": ("20-000-000Kc-2.jpg", "Vizualizace moderního přízemního rodinného domu"),
-    "sluzba-stehovani": ("Navrh-bez-nazvu-1.jpg", "Krabice připravené ke stěhování – Stěhujeme SváMi"),
-    "sluzba-odkup": ("20-000-000Kc-1.jpg", "Model domu na kupní smlouvě"),
+    # "sluzba-stavby": ("20-000-000Kc-3.jpg", "Výstavba objektu s jeřábem"),  # nepoužito: ilustrační/fotobankové foto (ANTI-SLOP.md)
+    # "sluzba-cenovy-odhad": ("20-000-000Kc.jpg", "Moderní rodinný dům s cenovkou"),  # nepoužito: ilustrační/fotobankové foto (ANTI-SLOP.md)
+    # "sluzba-graficke-navrhy": ("20-000-000Kc-2.jpg", "Vizualizace moderního přízemního rodinného domu"),  # nepoužito: ilustrační/fotobankové foto (ANTI-SLOP.md)
+    # "sluzba-stehovani": ("Navrh-bez-nazvu-1.jpg", "Krabice připravené ke stěhování – Stěhujeme SváMi"),  # nepoužito: ilustrační/fotobankové foto (ANTI-SLOP.md)
+    # "sluzba-odkup": ("20-000-000Kc-1.jpg", "Model domu na kupní smlouvě"),  # nepoužito: ilustrační/fotobankové foto (ANTI-SLOP.md)
     "rs-horni-bludovice": ("1024x1024wm2509280919-65c8c-prodej-rodinny-dum-320-m2-horni-bludovice-prostredni-bludovice-dji-20250521182104-0016-d-2ac0732692-3436166982.jpg", "Rodinný dům 320 m², Horní Bludovice"),
     "rs-lysuvky": ("1024x1024wm2509280919-8d834-prodej-stavebniho-pozemku-2-803-m2-frydek-mistek-lysuvky-image9-c138732692-93920827.jpg", "Stavební pozemek 2 803 m², Frýdek-Místek – Lysůvky"),
     "rs-zbyslavice": ("1024x1024wm2509280919-1caf1-prodej-rodinneho-domu-180-m2-zbyslavice-dji-20251018160846-0187-d-a476732692-2128021077.jpg", "Rodinný dům 180 m², Zbyslavice"),

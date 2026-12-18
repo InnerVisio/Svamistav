@@ -30,7 +30,6 @@ var SVAMI_CONFIG = {
   doc.classList.add("js");
 
   /* ---------- Hlavička a mobilní menu ---------- */
-  var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".nav-toggle");
   var mobileNav = document.getElementById("mobile-nav");
   var mobileBar = document.querySelector(".mobile-bar");
@@ -67,10 +66,7 @@ var SVAMI_CONFIG = {
     });
   }
 
-  var lastY = window.scrollY;
   function onScroll() {
-    var y = window.scrollY;
-    if (header) header.classList.toggle("is-scrolled", y > 20);
     if (mobileBar) {
       // Lišta se schová u formuláře, aby nepřekrývala tlačítko Odeslat.
       var nearForm = false;
@@ -81,52 +77,9 @@ var SVAMI_CONFIG = {
       }
       mobileBar.classList.toggle("is-hidden", nearForm);
     }
-    lastY = y;
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-
-  /* ---------- Animace při scrollu ---------- */
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var reveals = document.querySelectorAll(".reveal");
-  if (!reduce && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add("is-in");
-          io.unobserve(en.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("is-in"); });
-  }
-
-  /* ---------- Počítadla v důkazním pruhu ---------- */
-  var counters = document.querySelectorAll("[data-count]");
-  if (counters.length && !reduce && "IntersectionObserver" in window) {
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target;
-        var target = parseInt(el.getAttribute("data-count"), 10);
-        var start = null;
-        var dur = 1400;
-        function step(ts) {
-          if (!start) start = ts;
-          var p = Math.min((ts - start) / dur, 1);
-          var eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = String(Math.round(target * eased));
-          if (p < 1) requestAnimationFrame(step);
-        }
-        el.textContent = "0";
-        requestAnimationFrame(step);
-        cio.unobserve(el);
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(function (el) { cio.observe(el); });
-  }
 
   /* ---------- Posuvník před/po ---------- */
   document.querySelectorAll(".ba").forEach(function (ba) {

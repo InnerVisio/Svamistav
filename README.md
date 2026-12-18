@@ -16,10 +16,11 @@ web/                      ← TOTO se nahrává na hosting
   assets/css/style.css    styly (generuje se z base.css + fonts.css)
   assets/js/main.js       skripty + NASTAVENÍ formuláře a měření
   assets/img/             fotky ve WebP (480–1920 px), logo, OG obrázek
-  assets/fonts/           písma hostovaná lokálně (žádné volání Google Fonts)
+  assets/fonts/           písmo Archivo hostované lokálně (žádné volání Google Fonts)
   poptavka.php            volitelný PHP endpoint pro formulář
   .htaccess               404, HTTPS, přesměrování starých adres, cache (Apache)
   sitemap.xml, robots.txt, favicon.*
+ANTI-SLOP.md              pravidla vzhledu a textů (žádné kurzivy, karty, animace, fotobanka)
 generator/                ← zdroj, na hosting NEPATŘÍ
   content.mjs             kontakty, texty služeb, realizace, FAQ
   legal.mjs               texty zásad ochrany údajů a cookies
@@ -28,6 +29,10 @@ generator/                ← zdroj, na hosting NEPATŘÍ
   foto/                   originální fotky ze starého webu
   og/og.html              šablona náhledového obrázku pro sdílení
 ```
+
+## Vzhled
+
+Pravidla jsou v **ANTI-SLOP.md**. Krátce: jedno písmo (Archivo), žádné kurzivy ani zvýrazněná slova v nadpisech, zlatá jen pro tlačítka a odkazy, žádné karty, žádné animace při scrollu, jen vlastní fotky. Tmavý vzhled zůstal, protože ho požadovalo zadání. „Jemné animace při scrollu“ ze zadání jsou vědomě vynechané.
 
 ## Spuštění lokálně
 
@@ -132,7 +137,7 @@ Nic z toho jsem si nevymýšlel – údaje buď chybí, nebo nejsou na starém w
 - [ ] Skutečný příběh firmy na stránce O nás (kdy a jak vznikla, kdo za ní stojí).
 - [ ] Rozsah služeb: které práce děláte vlastními silami (rekonstrukce, stavby), zda zajišťujete projekt a stavební povolení, balicí materiál a vyklízení u stěhování, výkup nemovitostí se zástavou/exekucí.
 - [ ] Je cenový odhad zdarma? (Reality SváMi nabízí ocenění zdarma.) Pokud ano, uveďte to – silný argument.
-- [ ] Seznam měst v sekci Oblast působení (O nás).
+- [ ] Případně seznam obcí v sekci Kde působíme (O nás).
 - [ ] Recenze a reference klientů – sekce je připravená, ale skrytá, dokud nebudou skutečné recenze se souhlasem klientů.
 - [ ] Ověřit, zda jsou „Vybrané nemovitosti Reality SváMi“ stále v nabídce (údaje pocházejí z názvů fotek na starém webu).
 
@@ -143,7 +148,7 @@ Nic z toho jsem si nevymýšlel – údaje buď chybí, nebo nejsou na starém w
 - [ ] Další realizace z více než 50 hotových zakázek.
 
 **Fotky služeb**
-- [ ] Fotky u Staveb, Cenového odhadu a Grafických návrhů ze starého webu působí jako fotobanka/ilustrace – nahradit vlastními fotkami a skutečnými vizualizacemi vašeho týmu.
+- [ ] Ilustrační/fotobankové fotky ze starého webu jsou vyřazené (viz ANTI-SLOP.md). Stavby, Cenový odhad, Stěhování, Přímý odkup a Grafické návrhy jsou zatím bez fotky. Doplnit vlastní fotky a skutečné vizualizace vašeho týmu: originál do `generator/foto/`, záznam do `generator/images.py`, název do `image` v `content.mjs`.
 
 **Technika a právo**
 - [ ] Zásady ochrany osobních údajů a Cookies – nechat zkontrolovat právníkem a doplnit pole `[DOPLNIT: …]`.

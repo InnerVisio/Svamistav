@@ -65,61 +65,6 @@
     ],
     "alt": "Kuchyň v bytě 1+kk v Orlové po rekonstrukci – dřevodekor, bílá dvířka a LED podsvícení"
   },
-  "sluzba-stavby": {
-    "width": 2048,
-    "height": 1536,
-    "widths": [
-      480,
-      960,
-      1440,
-      1920
-    ],
-    "alt": "Výstavba objektu s jeřábem"
-  },
-  "sluzba-cenovy-odhad": {
-    "width": 2048,
-    "height": 1536,
-    "widths": [
-      480,
-      960,
-      1440,
-      1920
-    ],
-    "alt": "Moderní rodinný dům s cenovkou"
-  },
-  "sluzba-graficke-navrhy": {
-    "width": 2048,
-    "height": 1536,
-    "widths": [
-      480,
-      960,
-      1440,
-      1920
-    ],
-    "alt": "Vizualizace moderního přízemního rodinného domu"
-  },
-  "sluzba-stehovani": {
-    "width": 2048,
-    "height": 1536,
-    "widths": [
-      480,
-      960,
-      1440,
-      1920
-    ],
-    "alt": "Krabice připravené ke stěhování – Stěhujeme SváMi"
-  },
-  "sluzba-odkup": {
-    "width": 2048,
-    "height": 1536,
-    "widths": [
-      480,
-      960,
-      1440,
-      1920
-    ],
-    "alt": "Model domu na kupní smlouvě"
-  },
   "rs-horni-bludovice": {
     "width": 1024,
     "height": 576,

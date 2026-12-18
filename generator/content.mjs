@@ -56,7 +56,6 @@ export const site = {
     { value: 50, suffix: "+", label: "hotových zakázek" },
     { value: 5, suffix: "+", label: "let zkušeností v realitách a stavebnictví" },
     { value: 10, suffix: "+", label: "stálých partnerů" },
-    { value: 6, suffix: "", label: "služeb pod jednou střechou" },
   ],
 };
 
@@ -69,13 +68,13 @@ export const services = [
     nameAcc: "rekonstrukci", // 4. pád pro nadpis „Poptejte …“
     name: "Rekonstrukce",
     title: "Rekonstrukce bytů a domů v Ostravě a okolí",
-    h1: "Rekonstrukce bytů a domů <span class=\"accent\">bez starostí</span>",
+    h1: "Rekonstrukce bytů a domů",
     metaDescription:
       "Rekonstrukce bytů a domů v Ostravě a Moravskoslezském kraji. Od prohlídky přes návrh a cenovou nabídku až po předání hotového bydlení. Nezávazná poptávka.",
     short:
-      "Proměníme váš stávající prostor v moderní a funkční místo, které odpovídá vašim představám i současným standardům.",
+      "Byty, domy a koupelny. Od prohlídky a návrhu přes koordinaci řemesel po předání hotového bydlení.",
     intro:
-      "Rekonstrukci převezmeme od první prohlídky až po předání klíčů. Vy schvalujete návrh a rozpočet, my koordinujeme řemesla, materiál i termíny – a průběžně vás informujeme.",
+      "Rekonstrukci převezmeme od první prohlídky až po předání klíčů. Vy schvalujete návrh a rozpočet, my koordinujeme řemesla, materiál i termíny a průběžně vás informujeme.",
     image: "havirov-koupelna",
     icon: "hammer",
     // TODO: ověřit, které práce firma dělá vlastními silami a které přes partnery.
@@ -96,7 +95,7 @@ export const services = [
     priceFactors: [
       ["Rozsah prací", "Výměna koupelny je jiná zakázka než kompletní rekonstrukce včetně rozvodů."],
       ["Stav nemovitosti", "Stáří rozvodů, rovinnost zdí a podlah nebo skryté vady, které se objeví při bourání."],
-      ["Materiály a vybavení", "Obklady, podlahy, sanita a dveře mají velké cenové rozpětí – vybíráte vy."],
+      ["Materiály a vybavení", "Obklady, podlahy, sanita a dveře mají velké cenové rozpětí. Vybíráte vy."],
       ["Přístup a logistika", "Patro, výtah, parkování a odvoz suti."],
       ["Termín", "Požadovaný termín zahájení a dokončení."],
     ],
@@ -116,14 +115,14 @@ export const services = [
     nameAcc: "stavbu", // 4. pád pro nadpis „Poptejte …“
     name: "Stavby",
     title: "Stavba rodinných domů – Ostrava a Moravskoslezský kraj",
-    h1: "Stavby <span class=\"accent\">od základů</span> po finální dokončení",
+    h1: "Stavby rodinných domů od základů po dokončení",
     metaDescription:
-      "Stavba rodinných domů a menších projektů v Moravskoslezském kraji. Kompletní výstavba od základů po dokončení s důrazem na kvalitu, detail a termíny.",
+      "Stavba rodinných domů a menších projektů v Moravskoslezském kraji. Výstavba od základů po dokončení s jedním partnerem, který za výsledek odpovídá.",
     short:
-      "Zajistíme kompletní výstavbu od základů až po finální dokončení, s důrazem na kvalitu, detail a termíny.",
+      "Rodinné domy a menší stavby od základů po dokončení, s jedním partnerem, který za výsledek odpovídá.",
     intro:
       "Stavíte dům nebo menší projekt? Postaráme se o výstavbu od základů až po dokončení a celou dobu budete mít jednoho partnera, který za výsledek odpovídá.",
-    image: "sluzba-stavby",
+    image: "", // TODO: vlastní fotka (fotka ze starého webu byla z fotobanky)
     icon: "house",
     // TODO: ověřit, zda firma zajišťuje i projektovou dokumentaci a stavební povolení.
     includes: [
@@ -150,7 +149,7 @@ export const services = [
       ["Můžete stavět podle hotového projektu?",
         "Ano. Pokud projektovou dokumentaci máte, připravíme cenovou nabídku přímo podle ní. Pokud ji teprve řešíte, probereme s vámi další postup."],
       ["Kolik stojí stavba rodinného domu?",
-        "Férovou cenu nelze určit bez projektu a znalosti pozemku – paušální cena za metr čtvereční bývá zavádějící. Nabídku připravíme na míru podle konkrétního zadání."],
+        "Férovou cenu nelze určit bez projektu a znalosti pozemku. Paušální cena za metr čtvereční bývá zavádějící. Nabídku připravíme na míru podle konkrétního zadání."],
       ["Pomůžete i s hledáním pozemku?",
         "Díky propojení s realitní kanceláří <a class=\"text-link\" href=\"https://www.realitysvami.cz/\" rel=\"noopener\">Reality SváMi</a> vám můžeme pomoci i s hledáním vhodného pozemku."],
       ["Jak se dozvím, jak stavba postupuje?",
@@ -162,14 +161,14 @@ export const services = [
     nameAcc: "cenový odhad", // 4. pád pro nadpis „Poptejte …“
     name: "Cenový odhad",
     title: "Cenový odhad nemovitosti – Ostrava a okolí",
-    h1: "Cenový odhad nemovitosti <span class=\"accent\">podle trhu</span>",
+    h1: "Cenový odhad nemovitosti",
     metaDescription:
       "Cenový odhad bytu, domu nebo pozemku v Ostravě a Moravskoslezském kraji podle aktuálního trhu. Na přání i odhad nákladů na rekonstrukci.",
     short:
-      "Připravíme cenový odhad vaší nemovitosti či projektu na základě aktuálního trhu a odborných analýz.",
+      "Kolik nemovitost stojí podle aktuálního trhu. Na přání i s odhadem nákladů na rekonstrukci a hodnoty po ní.",
     intro:
       "Chcete vědět, kolik vaše nemovitost reálně stojí, nebo kolik bude stát a jakou hodnotu bude mít po rekonstrukci? Díky propojení stavby a realit vidíme obě strany.",
-    image: "sluzba-cenovy-odhad",
+    image: "", // TODO: vlastní fotka (fotka ze starého webu byla z fotobanky)
     icon: "chart",
     // TODO: je cenový odhad zdarma? (Reality SváMi na svém webu nabízí ocenění zdarma.)
     // Pokud ano, uveďte to – je to silný argument pro poptávku.
@@ -178,7 +177,7 @@ export const services = [
       ["Srovnání s trhem", "Porovnání s aktuální nabídkou a realizovanými prodeji v okolí."],
       ["Technický pohled", "Upozorníme na vady a investice, které cenu ovlivňují."],
       ["Odhad nákladů na rekonstrukci", "Na přání spočítáme i orientační náklady na úpravy."],
-      ["Doporučení dalšího postupu", "Prodej, pronájem, rekonstrukce, nebo přímý odkup – co dává smysl."],
+      ["Doporučení dalšího postupu", "Prodej, pronájem, rekonstrukce, nebo přímý odkup. Co dává smysl právě u vás."],
     ],
     forWhom: [
       "Majitelé, kteří zvažují prodej nebo pronájem",
@@ -208,14 +207,14 @@ export const services = [
     nameAcc: "stěhování", // 4. pád pro nadpis „Poptejte …“
     name: "Stěhování",
     title: "Stěhování bytů, domů a firem – Ostrava a okolí",
-    h1: "Stěhování <span class=\"accent\">bez stresu</span> a ztrát",
+    h1: "Stěhování bytů, domů a firem",
     metaDescription:
       "Stěhování bytů, domů a firem v Ostravě a Moravskoslezském kraji včetně manipulace, demontáže nábytku a dopravy. Nezávazná poptávka.",
     short:
-      "Postaráme se o bezpečné a bezstarostné přestěhování vašeho domova či firmy, včetně veškeré manipulace a dopravy.",
+      "Byty, domy i firmy. Demontáž a manipulace s nábytkem a doprava na nové místo.",
     intro:
-      "Stěhování domova nebo kanceláře zvládneme za vás – od naplánování přes manipulaci s nábytkem až po dopravu na nové místo.",
-    image: "sluzba-stehovani",
+      "Stěhování domova nebo kanceláře zvládneme za vás: od naplánování přes manipulaci s nábytkem až po dopravu na nové místo.",
+    image: "", // TODO: vlastní fotka (fotka ze starého webu byla z fotobanky)
     icon: "truck",
     // TODO: ověřit, zda firma dodává balicí materiál a nabízí i vyklízení.
     includes: [
@@ -239,7 +238,7 @@ export const services = [
     ],
     faq: [
       ["Jak dlouho dopředu se mám ozvat?",
-        "Čím dříve, tím lépe – zájem bývá největší na konci měsíce a o víkendech. Volný termín vám potvrdíme hned při domluvě."],
+        "Čím dříve, tím lépe. Zájem bývá největší na konci měsíce a o víkendech. Volný termín vám potvrdíme hned při domluvě."],
       ["Rozeberete a smontujete i nábytek?",
         "Ano, demontáž a montáž nábytku může být součástí stěhování. Uveďte ji prosím v poptávce, ať s ní počítáme v nabídce."],
       ["Stěhujete i mimo Ostravu?",
@@ -249,17 +248,17 @@ export const services = [
   {
     slug: "primy-odkup-nemovitosti",
     nameAcc: "přímý odkup", // 4. pád pro nadpis „Poptejte …“
-    ctaTitle: "Nabídněte nám <span class=\"accent\">nemovitost</span>",
+    ctaTitle: "Nabídněte nám nemovitost",
     name: "Přímý odkup nemovitostí",
-    title: "Přímý odkup nemovitostí – rychle a férově",
-    h1: "Přímý odkup nemovitostí <span class=\"accent\">rychle</span> a férově",
+    title: "Přímý odkup nemovitostí v Moravskoslezském kraji",
+    h1: "Přímý odkup nemovitostí",
     metaDescription:
-      "Přímý odkup bytů, domů a pozemků v Moravskoslezském kraji. Rychlé a férové řešení bez inzerce, prohlídek a zdlouhavého vyřizování.",
+      "Přímý odkup bytů, domů a pozemků v Moravskoslezském kraji. Kupní cenu nabídneme bez inzerce, prohlídek a zdlouhavého vyřizování.",
     short:
-      "Rychlý a férový odkup nemovitostí bez starostí a zdlouhavého vyřizování.",
+      "Byty, domy a pozemky. Nabídneme kupní cenu bez inzerce a prohlídek, rozhodnutí je na vás.",
     intro:
       "Potřebujete prodat rychle a bez inzerce, prohlídek a vyjednávání? Nemovitost posoudíme a nabídneme vám kupní cenu. Rozhodnutí je jen na vás.",
-    image: "sluzba-odkup",
+    image: "", // TODO: vlastní fotka (fotka ze starého webu byla z fotobanky)
     icon: "key",
     // TODO: ověřit, zda firma vykupuje i nemovitosti se zástavou, exekucí či v podílovém spoluvlastnictví.
     includes: [
@@ -270,7 +269,7 @@ export const services = [
       ["Navazující služby", "S vystěhováním vám můžeme pomoci naší službou stěhování."],
     ],
     forWhom: [
-      "Potřebujete prodat rychle – kvůli stěhování, dědictví nebo financím",
+      "Potřebujete prodat rychle kvůli stěhování, dědictví nebo financím",
       "Nemovitost potřebuje rekonstrukci a nechcete do ní investovat",
       "Nechcete řešit inzerci, prohlídky a vyjednávání s kupujícími",
     ],
@@ -282,7 +281,7 @@ export const services = [
       ["Rychlost", "Jak rychle potřebujete prodej uzavřít a nemovitost předat."],
     ],
     note:
-      "Férově předem: výkupní cena obvykle bývá nižší než cena při klasickém prodeji přes realitní kancelář – platíte za rychlost a jistotu. Rádi vám obě varianty porovnáme, prodej s makléřem zajistí naše realitní kancelář Reality SváMi.",
+      "Férově předem: výkupní cena obvykle bývá nižší než cena při klasickém prodeji přes realitní kancelář. Platíte za rychlost a jistotu. Rádi vám obě varianty porovnáme, prodej s makléřem zajistí naše realitní kancelář Reality SváMi.",
     faq: [
       ["Jak rychle můžu prodej uzavřít?",
         "Rychlost je hlavní výhodou přímého odkupu. Přesný termín závisí hlavně na právním stavu nemovitosti a domluvíme ho s vámi v nabídce."],
@@ -297,14 +296,14 @@ export const services = [
     nameAcc: "grafický návrh", // 4. pád pro nadpis „Poptejte …“
     name: "Grafické návrhy",
     title: "Grafické návrhy a vizualizace interiérů",
-    h1: "Grafické návrhy a <span class=\"accent\">vizualizace</span>",
+    h1: "Grafické návrhy a vizualizace",
     metaDescription:
       "Realistické vizualizace a grafické návrhy interiérů. Uvidíte výsledek rekonstrukce ještě před začátkem prací. SváMi Stav, Ostrava.",
     short:
-      "Vlastní interní tým vytvoří realistické vizualizace a návrhy, díky nimž si výsledek snadno představíte ještě před samotnou realizací.",
+      "Vizualizace interiéru od našeho vlastního týmu. Dispozici, materiály a barvy uvidíte před začátkem prací.",
     intro:
       "Rozhodovat se podle vzorníků je těžké. Náš interní tým připraví realistické vizualizace, ve kterých uvidíte dispozici, materiály i barvy dřív, než se začne bourat.",
-    image: "sluzba-graficke-navrhy",
+    image: "", // TODO: vlastní fotka (fotka ze starého webu byla z fotobanky)
     icon: "pen",
     includes: [
       ["Návrh dispozice", "Uspořádání místností a nábytku tak, aby prostor dával smysl."],
@@ -328,7 +327,7 @@ export const services = [
       ["K čemu je vizualizace dobrá?",
         "Pomůže vám rozhodnout se předem a vyhnout se drahým změnám během stavby. Uvidíte, jak spolu ladí materiály, barvy i nábytek."],
       ["Co od vás potřebujeme?",
-        "Půdorys nebo rozměry místností, fotografie současného stavu a vaši představu – klidně i obrázky interiérů, které se vám líbí."],
+        "Půdorys nebo rozměry místností, fotografie současného stavu a vaši představu, klidně i obrázky interiérů, které se vám líbí."],
       ["Lze návrh upravit?",
         "Ano. Návrh s vámi ladíme, dokud nebude odpovídat vašim představám."],
     ],
@@ -350,7 +349,7 @@ export const projects = [
     duration: "",
     scope: "",
     summary:
-      "Rekonstrukce bytu 3+kk v Havířově – z rozestavěného stavu s novými příčkami a podhledy do světlého bydlení s bílou kuchyní a velkoformátovou dlažbou.",
+      "Rekonstrukce bytu 3+kk v Havířově. Z rozestavěného stavu s novými příčkami a podhledy do světlého bydlení s bílou kuchyní a velkoformátovou dlažbou.",
     cover: "havirov-po-kuchyne",
     before: "havirov-pred",
     after: "havirov-po-kuchyne",
@@ -397,7 +396,7 @@ export const steps = [
 // ---------------------------------------------------------------------------
 export const homeFaq = [
   ["V jaké oblasti působíte?",
-    "Působíme v Ostravě a v celém Moravskoslezském kraji – například v Havířově, Orlové, Frýdku-Místku a okolí."],
+    "Působíme v Ostravě a v celém Moravskoslezském kraji, například v Havířově, Orlové, Frýdku-Místku a okolí."],
   ["Je poptávka nezávazná?",
     "Ano. Poptávka, prohlídka i cenová nabídka jsou nezávazné. O tom, zda budeme spolupracovat, rozhodujete vy."],
   ["Co mám uvést v poptávce?",
